@@ -753,6 +753,51 @@
     background: var(--primary-bg);
   }
 
+  /* 教育经历 · 时间锁定条：与旅行足迹共用同一个访问密码 */
+  .edu-lock { max-width: 700px; margin: var(--space-lg) auto 0; }
+  .edu-lock [hidden] { display: none !important; }
+  .edu-lock .edu-lock-hint {
+    display: block; font-size: var(--fs-mini); color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .edu-lock form { display: flex; gap: 8px; }
+  .edu-lock input {
+    flex: 1; min-width: 0;
+    font: inherit; font-size: var(--fs-small);
+    padding: 9px 12px;
+    color: var(--text); background: var(--bg);
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .edu-lock input:focus {
+    border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-subtle);
+  }
+  .edu-lock button {
+    font: inherit; font-size: var(--fs-small); font-weight: 600;
+    padding: 9px 18px; border: none; border-radius: var(--radius-sm);
+    background: var(--primary); color: #fff; cursor: pointer;
+    white-space: nowrap; transition: background .2s;
+  }
+  .edu-lock button:hover { background: var(--primary-hover); }
+  .edu-lock button:active { transform: translateY(1px); }
+  .edu-lock .edu-err {
+    min-height: 18px; margin-top: 8px;
+    font-size: var(--fs-mini); font-weight: 600; color: #D4380D;
+  }
+  .edu-lock .edu-unlocked {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px;
+  }
+  .edu-lock .edu-unlocked .edu-lock-hint { margin-bottom: 0; }
+  .edu-lock .edu-lock-btn {
+    font-size: var(--fs-mini); font-weight: 600;
+    padding: 5px 12px; cursor: pointer;
+    background: none; color: var(--text-muted);
+    border: 1px solid var(--border); border-radius: 20px;
+    transition: color .2s, border-color .2s;
+  }
+  .edu-lock .edu-lock-btn:hover { color: var(--primary); border-color: var(--primary); background: none; }
+
   /* ==================== 项目经历卡片 ==================== */
   .project-grid {
     display: grid;
@@ -1320,10 +1365,10 @@
     <h2><span class="sec-num">02</span>教育经历</h2>
     <div class="section-desc">持续学习，不断成长</div>
   </div>
-  <div class="timeline">
+  <div class="timeline" id="eduTimeline">
     <div class="timeline-item">
       <div class="timeline-card">
-        <div class="tl-date">2024.09 — 2026.06</div>
+        <div class="tl-date" data-date="2024.09 — 2026.06">🔒 已锁定</div>
         <div class="tl-school">河南工学院</div>
         <div class="tl-major">人工智能 · 本科</div>
         <div class="tl-courses">
@@ -1337,10 +1382,24 @@
     </div>
     <div class="timeline-item">
       <div class="timeline-card">
-        <div class="tl-date">2021.09 — 2024.06</div>
+        <div class="tl-date" data-date="2021.09 — 2024.06">🔒 已锁定</div>
         <div class="tl-school">河南应用技术职业学院</div>
         <div class="tl-major">人工智能技术与应用 · 专科</div>
       </div>
+    </div>
+  </div>
+  <div class="edu-lock" id="eduLockBar">
+    <div id="eduLocked">
+      <span class="edu-lock-hint">🔒 学历时间已锁定 · 与旅行足迹共用同一个访问密码</span>
+      <form id="eduUnlockForm" autocomplete="off">
+        <input type="password" id="eduPwd" placeholder="输入访问密码" aria-label="访问密码" autocomplete="off">
+        <button type="submit">解锁</button>
+      </form>
+      <div class="edu-err" id="eduErr" role="alert" aria-live="polite"></div>
+    </div>
+    <div class="edu-unlocked" id="eduUnlocked" hidden>
+      <span class="edu-lock-hint">🔓 学历时间已显示</span>
+      <button type="button" class="edu-lock-btn" id="eduLockBtn">锁定</button>
     </div>
   </div>
 </section>
@@ -3038,7 +3097,7 @@ backToTopBtn.addEventListener('click', () => {
 })();
 
 
-// ==================== 旅行足迹 · 访问密码 ====================
+// ==================== 访问密码（旅行足迹 / 教育经历时间共用） ====================
 // 这是一把「软锁」：密码以 SHA-256 摘要的形式存在下面常量里，校验全在浏览器本地做。
 // 解锁状态写入 sessionStorage，所以关掉标签页就重新上锁；同一标签页内刷新不用重输。
 // 边界说清楚：页面数据本来就在 index.html 里，懂技术的人从源码能直接看到，
@@ -3111,8 +3170,29 @@ function sha256Hex(input) {
   return H.map(x => ('00000000' + (x >>> 0).toString(16)).slice(-8)).join('');
 }
 
-(function travelLock() {
+// 共用解锁状态：旅行足迹与教育经历时间共用同一把密码和同一个 sessionStorage 键，
+// 任何一处解锁或锁定，另一处都会同步更新。
+const CblogAuth = (function () {
   const STORAGE_KEY = 'cblog.travel.unlocked';
+  const listeners = [];
+  function isUnlocked() {
+    try { return sessionStorage.getItem(STORAGE_KEY) === '1'; } catch (e) { return false; }
+  }
+  function setUnlocked(on) {
+    try {
+      if (on) sessionStorage.setItem(STORAGE_KEY, '1');
+      else sessionStorage.removeItem(STORAGE_KEY);
+    } catch (e) { /* 隐私模式下 sessionStorage 可能不可用，退化为仅本次查看 */ }
+    listeners.forEach(function (fn) { fn(!!on); });
+  }
+  function on(fn) {
+    if (typeof fn === 'function') listeners.push(fn);
+  }
+  function check(pwd) { return sha256Hex(pwd) === TRAVEL_PWD_HASH; }
+  return { isUnlocked: isUnlocked, setUnlocked: setUnlocked, on: on, check: check };
+})();
+
+(function travelLock() {
   const lockBox = document.getElementById('travelLock');
   const bodyBox = document.getElementById('travelBody');
   const form = document.getElementById('travelUnlockForm');
@@ -3121,49 +3201,98 @@ function sha256Hex(input) {
   const lockBtn = document.getElementById('travelLockBtn');
   if (!lockBox || !bodyBox || !form || !input) return;
 
-  function isUnlocked() {
-    try { return sessionStorage.getItem(STORAGE_KEY) === '1'; } catch (e) { return false; }
-  }
-  function remember(on) {
-    try {
-      if (on) sessionStorage.setItem(STORAGE_KEY, '1');
-      else sessionStorage.removeItem(STORAGE_KEY);
-    } catch (e) { /* 隐私模式下 sessionStorage 可能不可用，退化为仅本次查看 */ }
-  }
-  function setOpen(open) {
+  function render(open) {
     bodyBox.hidden = !open;
     lockBox.hidden = open;
-    if (open) remember(true);
   }
 
-  if (isUnlocked()) setOpen(true);
+  CblogAuth.on(function (open) {
+    render(open);
+    if (!open) {
+      if (errBox) errBox.textContent = '';
+      input.value = '';
+    }
+  });
+  render(CblogAuth.isUnlocked());
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     const val = input.value;
     if (!val) {
-      errBox.textContent = '先输入密码。';
+      if (errBox) errBox.textContent = '先输入密码。';
       input.focus();
       return;
     }
-    if (sha256Hex(val) === TRAVEL_PWD_HASH) {
-      errBox.textContent = '';
+    if (CblogAuth.check(val)) {
+      if (errBox) errBox.textContent = '';
       input.value = '';
-      setOpen(true);
+      CblogAuth.setUnlocked(true);
     } else {
-      errBox.textContent = '密码不对，再试一次。';
+      if (errBox) errBox.textContent = '密码不对，再试一次。';
       input.select();
     }
   });
 
   if (lockBtn) {
     lockBtn.addEventListener('click', function () {
-      remember(false);
-      bodyBox.hidden = true;
-      lockBox.hidden = false;
-      errBox.textContent = '';
+      CblogAuth.setUnlocked(false);
       input.value = '';
+      if (errBox) errBox.textContent = '';
       input.focus();
+    });
+  }
+})();
+
+// ==================== 教育经历 · 时间锁定 ====================
+// 只锁两段学历的时间文字：解锁前显示「🔒 已锁定」，学校、专业、课程照常可见。
+(function educationLock() {
+  const timeline = document.getElementById('eduTimeline');
+  const bar = document.getElementById('eduLockBar');
+  if (!timeline || !bar) return;
+  const dates = Array.prototype.slice.call(timeline.querySelectorAll('.tl-date[data-date]'));
+  const lockedBox = document.getElementById('eduLocked');
+  const doneBox = document.getElementById('eduUnlocked');
+  const form = document.getElementById('eduUnlockForm');
+  const input = document.getElementById('eduPwd');
+  const errBox = document.getElementById('eduErr');
+  const lockBtn = document.getElementById('eduLockBtn');
+
+  function render(open) {
+    dates.forEach(function (el) {
+      el.textContent = open ? el.getAttribute('data-date') : '🔒 已锁定';
+    });
+    if (lockedBox) lockedBox.hidden = open;
+    if (doneBox) doneBox.hidden = !open;
+    if (open && errBox) errBox.textContent = '';
+  }
+
+  CblogAuth.on(render);
+  render(CblogAuth.isUnlocked());
+
+  if (form) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      const val = input.value;
+      if (!val) {
+        if (errBox) errBox.textContent = '先输入密码。';
+        input.focus();
+        return;
+      }
+      if (CblogAuth.check(val)) {
+        if (errBox) errBox.textContent = '';
+        input.value = '';
+        CblogAuth.setUnlocked(true);
+      } else {
+        if (errBox) errBox.textContent = '密码不对，再试一次。';
+        input.select();
+      }
+    });
+  }
+
+  if (lockBtn) {
+    lockBtn.addEventListener('click', function () {
+      CblogAuth.setUnlocked(false);
+      if (input) input.value = '';
     });
   }
 })();
