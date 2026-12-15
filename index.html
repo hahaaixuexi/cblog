@@ -1223,10 +1223,6 @@
         <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
         cheng66da@163.com
       </a>
-      <a class="contact-item" href="tel:17630948543">
-        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-        176-3094-8543
-      </a>
     </div>
   </div>
 </section>
@@ -1523,7 +1519,7 @@
   <div class="guide-note">以上 5 篇为独立页面，点击后在新标签页打开</div>
 </section>
 
-<!-- ===== 旅行足迹（内含教育经历，共用密码） ===== -->
+<!-- ===== 旅行足迹 ===== -->
 <section class="section section--top-only" id="travel">
   <div class="section-header">
     <h2><span class="sec-num">07</span>旅行足迹</h2>
@@ -1533,7 +1529,7 @@
     <div class="travel-lock" id="travelLock">
       <div class="lock-icon">🔒</div>
       <h3>这段内容加了密码</h3>
-      <p class="lock-desc">去过的地方、准备去的地方和教育经历只对自己开放，输入访问密码查看。</p>
+      <p class="lock-desc">去过的地方和准备去的地方只对自己开放，输入访问密码查看。</p>
       <form id="travelUnlockForm" autocomplete="off">
         <input type="password" id="travelPwd" placeholder="输入访问密码" aria-label="访问密码" autocomplete="off">
         <button type="submit">解锁</button>
@@ -1544,35 +1540,6 @@
       <div class="travel-unlock-row">
         <span class="lock-state">🔓 已解锁 · 只在当前标签页有效</span>
         <button type="button" class="travel-lock-toggle" id="travelLockBtn">锁定</button>
-      </div>
-      <div class="travel-group">
-        <div class="travel-sub">
-          <span class="ts-icon">🎓</span>
-          <h3>教育经历</h3>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-card">
-              <div class="tl-date">2024.09 — 2026.06</div>
-              <div class="tl-school">河南工学院</div>
-              <div class="tl-major">人工智能 · 本科</div>
-              <div class="tl-courses">
-                <span class="course-tag">计算机视觉</span>
-                <span class="course-tag">数字图像处理与机器视觉</span>
-                <span class="course-tag">Python程序设计</span>
-                <span class="course-tag">Linux操作系统</span>
-                <span class="course-tag">机器学习</span>
-              </div>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-card">
-              <div class="tl-date">2021.09 — 2024.06</div>
-              <div class="tl-school">河南应用技术职业学院</div>
-              <div class="tl-major">人工智能技术与应用 · 专科</div>
-            </div>
-          </div>
-        </div>
       </div>
       <div class="travel-group">
         <div class="travel-sub">
@@ -3183,7 +3150,7 @@ backToTopBtn.addEventListener('click', () => {
 })();
 
 
-// ==================== 访问密码（旅行足迹 / 教育经历共用） ====================
+// ==================== 访问密码（旅行足迹） ====================
 // 这是一把「软锁」：密码以 SHA-256 摘要的形式存在下面常量里，校验全在浏览器本地做。
 // 解锁状态写入 sessionStorage，所以关掉标签页就重新上锁；同一标签页内刷新不用重输。
 // 边界说清楚：页面数据本来就在 index.html 里，懂技术的人从源码能直接看到，
@@ -3256,7 +3223,7 @@ function sha256Hex(input) {
   return H.map(x => ('00000000' + (x >>> 0).toString(16)).slice(-8)).join('');
 }
 
-// 旅行足迹（含教育经历）解锁状态：密码和 state 存在同一个 sessionStorage 键。
+// 旅行足迹解锁状态：密码和 state 存在同一个 sessionStorage 键。
 const CblogAuth = (function () {
   const STORAGE_KEY = 'cblog.travel.unlocked';
   const listeners = [];
