@@ -750,67 +750,6 @@
     background: var(--primary-bg);
   }
 
-  /* 教育经历 · 隐藏与锁定：学校、学历与起止时间需要访问密码才能查看 */
-  .edu-lock { max-width: 700px; margin: 0 auto; }
-  .edu-lock [hidden] { display: none !important; }
-  #eduTimeline[hidden] { display: none !important; }
-  .edu-lock-card {
-    max-width: 520px; margin: 0 auto;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: var(--space-xl) var(--space-lg);
-    box-shadow: var(--shadow-sm);
-    text-align: center;
-  }
-  .edu-lock-icon { font-size: 30px; line-height: 1; }
-  .edu-lock-title { font-size: var(--fs-h3); font-weight: 700; color: var(--text); margin-top: 12px; }
-  .edu-lock-sub {
-    font-size: var(--fs-small); color: var(--text-muted);
-    line-height: 1.7; margin-top: 8px;
-  }
-  .edu-lock .edu-lock-hint {
-    display: block; font-size: var(--fs-mini); color: var(--text-muted);
-    margin-bottom: 8px;
-  }
-  .edu-lock form { display: flex; gap: 8px; max-width: 380px; margin: var(--space-lg) auto 0; }
-  .edu-lock input {
-    flex: 1; min-width: 0;
-    font: inherit; font-size: var(--fs-small);
-    padding: 9px 12px;
-    color: var(--text); background: var(--bg);
-    border: 1px solid var(--border); border-radius: var(--radius-sm);
-    outline: none; transition: border-color .2s, box-shadow .2s;
-  }
-  .edu-lock input:focus {
-    border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-subtle);
-  }
-  .edu-lock button {
-    font: inherit; font-size: var(--fs-small); font-weight: 600;
-    padding: 9px 18px; border: none; border-radius: var(--radius-sm);
-    background: var(--primary); color: #fff; cursor: pointer;
-    white-space: nowrap; transition: background .2s;
-  }
-  .edu-lock button:hover { background: var(--primary-hover); }
-  .edu-lock button:active { transform: translateY(1px); }
-  .edu-lock .edu-err {
-    min-height: 18px; margin-top: 8px;
-    font-size: var(--fs-mini); font-weight: 600; color: #D4380D;
-  }
-  .edu-lock .edu-unlocked {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; max-width: 700px; margin: 0 auto var(--space-lg);
-  }
-  .edu-lock .edu-unlocked .edu-lock-hint { margin-bottom: 0; }
-  .edu-lock .edu-lock-btn {
-    font-size: var(--fs-mini); font-weight: 600;
-    padding: 5px 12px; cursor: pointer;
-    background: none; color: var(--text-muted);
-    border: 1px solid var(--border); border-radius: 20px;
-    transition: color .2s, border-color .2s;
-  }
-  .edu-lock .edu-lock-btn:hover { color: var(--primary); border-color: var(--primary); background: none; }
-
   /* 工作经历 · 职责列表 */
   .timeline-card .tl-work-list {
     list-style: none; margin-top: var(--space-md);
@@ -1232,9 +1171,6 @@
     .travel-lock { padding: var(--space-lg) var(--space-md); }
     .travel-lock form { flex-direction: column; }
     .travel-lock button { width: 100%; }
-    .edu-lock form { flex-direction: column; }
-    .edu-lock button { width: 100%; }
-    .edu-lock .edu-unlocked { flex-wrap: wrap; }
     .travel-unlock-row { flex-wrap: wrap; }
   }
 </style>
@@ -1256,10 +1192,10 @@
         <li><a href="#home">首页</a></li>
         <li><a href="#articles">文章</a></li>
         <li><a href="#work">工作经历</a></li>
+        <li><a href="#education">教育经历</a></li>
         <li><a href="#projects">项目经历</a></li>
         <li><a href="#techstack">技术栈</a></li>
         <li><a href="#guides">生活指南</a></li>
-        <li><a href="#education">教育经历</a></li>
         <li><a href="#travel">旅行足迹</a></li>
       </ul>
       <button class="theme-toggle" id="themeToggle" aria-label="切换暗色/亮色模式" title="切换主题">🌙</button>
@@ -1416,10 +1352,34 @@
   </div>
 </section>
 
+<!-- ===== EDUCATION（简历学历，公开展示） ===== -->
+<section class="section section--compact" id="education">
+  <div class="section-header">
+    <h2><span class="sec-num">03</span>教育经历</h2>
+    <div class="section-desc">持续学习，不断成长</div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-card">
+        <div class="tl-date">2020.09 — 2024.06</div>
+        <div class="tl-school">河南工学院</div>
+        <div class="tl-major">人工智能 · 本科</div>
+        <div class="tl-courses">
+          <span class="course-tag">计算机视觉</span>
+          <span class="course-tag">数字图像处理与机器视觉</span>
+          <span class="course-tag">Python程序设计</span>
+          <span class="course-tag">Linux操作系统</span>
+          <span class="course-tag">机器学习</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== PROJECTS ===== -->
 <section class="section section--compact" id="projects">
   <div class="section-header">
-    <h2><span class="sec-num">03</span>项目经历</h2>
+    <h2><span class="sec-num">04</span>项目经历</h2>
     <div class="section-desc">机器视觉项目实战：视觉引导贴合、缺陷检测、在线测量与快交付工位</div>
   </div>
   <div class="project-grid">
@@ -1499,7 +1459,7 @@
 <!-- ===== TECH STACK ===== -->
 <section class="section section--top-only" id="techstack">
   <div class="section-header">
-    <h2><span class="sec-num">04</span>技术栈</h2>
+    <h2><span class="sec-num">05</span>技术栈</h2>
     <div class="section-desc">点击每个技术卡片，查看详细介绍与实用命令指南</div>
   </div>
   <div class="tech-grid" id="techGrid">
@@ -1510,7 +1470,7 @@
 <!-- ===== 生活指南 ===== -->
 <section class="section section--top-only" id="guides">
   <div class="section-header">
-    <h2><span class="sec-num">05</span>生活指南</h2>
+    <h2><span class="sec-num">06</span>生活指南</h2>
     <div class="section-desc">技术之外的一些实用手册，都是一页就能看完的长文</div>
   </div>
   <div class="guide-grid">
@@ -1563,47 +1523,7 @@
   <div class="guide-note">以上 5 篇为独立页面，点击后在新标签页打开</div>
 </section>
 
-<!-- ===== EDUCATION (hidden behind password) ===== -->
-<section class="section section--compact" id="education">
-  <div class="section-header">
-    <h2><span class="sec-num">06</span>教育经历</h2>
-    <div class="section-desc">学历信息已隐藏，输入访问密码查看</div>
-  </div>
-  <div class="edu-lock" id="eduLockBar">
-    <div class="edu-lock-card" id="eduLocked">
-      <div class="edu-lock-icon">🔒</div>
-      <div class="edu-lock-title">学历信息已隐藏</div>
-      <p class="edu-lock-sub">学校、学历与起止时间只对持有访问密码的人可见，与旅行足迹共用同一把密码。</p>
-      <form id="eduUnlockForm" autocomplete="off">
-        <input type="password" id="eduPwd" placeholder="输入访问密码" aria-label="访问密码" autocomplete="off">
-        <button type="submit">解锁</button>
-      </form>
-      <div class="edu-err" id="eduErr" role="alert" aria-live="polite"></div>
-    </div>
-    <div class="edu-unlocked" id="eduUnlocked" hidden>
-      <span class="edu-lock-hint">🔓 学历信息已显示 · 与旅行足迹共用访问状态</span>
-      <button type="button" class="edu-lock-btn" id="eduLockBtn">锁定</button>
-    </div>
-  </div>
-  <div class="timeline" id="eduTimeline" hidden>
-    <div class="timeline-item">
-      <div class="timeline-card">
-        <div class="tl-date">2020.09 — 2024.06</div>
-        <div class="tl-school">河南工学院</div>
-        <div class="tl-major">人工智能 · 本科</div>
-        <div class="tl-courses">
-          <span class="course-tag">计算机视觉</span>
-          <span class="course-tag">数字图像处理与机器视觉</span>
-          <span class="course-tag">Python程序设计</span>
-          <span class="course-tag">Linux操作系统</span>
-          <span class="course-tag">机器学习</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 旅行足迹 ===== -->
+<!-- ===== 旅行足迹（内含教育经历，共用密码） ===== -->
 <section class="section section--top-only" id="travel">
   <div class="section-header">
     <h2><span class="sec-num">07</span>旅行足迹</h2>
@@ -1613,7 +1533,7 @@
     <div class="travel-lock" id="travelLock">
       <div class="lock-icon">🔒</div>
       <h3>这段内容加了密码</h3>
-      <p class="lock-desc">去过的地方和准备去的地方只对自己开放，输入访问密码查看。</p>
+      <p class="lock-desc">去过的地方、准备去的地方和教育经历只对自己开放，输入访问密码查看。</p>
       <form id="travelUnlockForm" autocomplete="off">
         <input type="password" id="travelPwd" placeholder="输入访问密码" aria-label="访问密码" autocomplete="off">
         <button type="submit">解锁</button>
@@ -1624,6 +1544,35 @@
       <div class="travel-unlock-row">
         <span class="lock-state">🔓 已解锁 · 只在当前标签页有效</span>
         <button type="button" class="travel-lock-toggle" id="travelLockBtn">锁定</button>
+      </div>
+      <div class="travel-group">
+        <div class="travel-sub">
+          <span class="ts-icon">🎓</span>
+          <h3>教育经历</h3>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-card">
+              <div class="tl-date">2024.09 — 2026.06</div>
+              <div class="tl-school">河南工学院</div>
+              <div class="tl-major">人工智能 · 本科</div>
+              <div class="tl-courses">
+                <span class="course-tag">计算机视觉</span>
+                <span class="course-tag">数字图像处理与机器视觉</span>
+                <span class="course-tag">Python程序设计</span>
+                <span class="course-tag">Linux操作系统</span>
+                <span class="course-tag">机器学习</span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-card">
+              <div class="tl-date">2021.09 — 2024.06</div>
+              <div class="tl-school">河南应用技术职业学院</div>
+              <div class="tl-major">人工智能技术与应用 · 专科</div>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="travel-group">
         <div class="travel-sub">
@@ -3307,8 +3256,7 @@ function sha256Hex(input) {
   return H.map(x => ('00000000' + (x >>> 0).toString(16)).slice(-8)).join('');
 }
 
-// 共用解锁状态：旅行足迹与教育经历（学历信息）共用同一把密码和同一个 sessionStorage 键，
-// 任何一处解锁或锁定，另一处都会同步更新。
+// 旅行足迹（含教育经历）解锁状态：密码和 state 存在同一个 sessionStorage 键。
 const CblogAuth = (function () {
   const STORAGE_KEY = 'cblog.travel.unlocked';
   const listeners = [];
@@ -3376,57 +3324,6 @@ const CblogAuth = (function () {
       input.value = '';
       if (errBox) errBox.textContent = '';
       input.focus();
-    });
-  }
-})();
-
-// ==================== 教育经历 · 学历信息隐藏 ====================
-// 默认隐藏学校、学历专业与起止时间；解锁后显示整段教育经历，与旅行足迹共用同一把密码和同一个 sessionStorage 键。
-(function educationLock() {
-  const timeline = document.getElementById('eduTimeline');
-  const bar = document.getElementById('eduLockBar');
-  if (!timeline || !bar) return;
-  const lockedBox = document.getElementById('eduLocked');
-  const doneBox = document.getElementById('eduUnlocked');
-  const form = document.getElementById('eduUnlockForm');
-  const input = document.getElementById('eduPwd');
-  const errBox = document.getElementById('eduErr');
-  const lockBtn = document.getElementById('eduLockBtn');
-
-  function render(open) {
-    timeline.hidden = !open;
-    if (lockedBox) lockedBox.hidden = open;
-    if (doneBox) doneBox.hidden = !open;
-    if (open && errBox) errBox.textContent = '';
-  }
-
-  CblogAuth.on(render);
-  render(CblogAuth.isUnlocked());
-
-  if (form) {
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      const val = input.value;
-      if (!val) {
-        if (errBox) errBox.textContent = '先输入密码。';
-        input.focus();
-        return;
-      }
-      if (CblogAuth.check(val)) {
-        if (errBox) errBox.textContent = '';
-        input.value = '';
-        CblogAuth.setUnlocked(true);
-      } else {
-        if (errBox) errBox.textContent = '密码不对，再试一次。';
-        input.select();
-      }
-    });
-  }
-
-  if (lockBtn) {
-    lockBtn.addEventListener('click', function () {
-      CblogAuth.setUnlocked(false);
-      if (input) input.value = '';
     });
   }
 })();
