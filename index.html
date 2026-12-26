@@ -196,15 +196,51 @@
     letter-spacing: -.5px; user-select: none;
     text-decoration: none; display: inline-flex; align-items: center;
   }
-  nav .nav-links { display: flex; gap: 22px; list-style: none; }
+  nav .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
   nav .nav-links a {
     text-decoration: none; font-size: 14px; font-weight: 500;
     color: var(--text-secondary); position: relative;
     padding: 4px 0; transition: color .3s; white-space: nowrap;
   }
   @media (max-width: 1180px) and (min-width: 961px) {
-    nav .nav-links { gap: 14px; }
-    nav .nav-links a { font-size: 13px; }
+    nav .nav-links { gap: 15px; }
+    nav .nav-links a, nav .nav-drop-btn { font-size: 13px; }
+  }
+  /* 导航下拉菜单（生活 ▾） */
+  .nav-dropdown { position: relative; }
+  .nav-drop-btn {
+    font: inherit; font-size: 14px; font-weight: 500;
+    color: var(--text-secondary); background: none; border: none;
+    cursor: pointer; padding: 4px 0; display: inline-flex; align-items: center; gap: 4px;
+    transition: color .3s; white-space: nowrap;
+  }
+  .nav-drop-btn:hover, .nav-drop-btn.active { color: var(--primary); }
+  .nav-drop-btn .nd-caret { font-size: 10px; transition: transform .2s; }
+  .nav-dropdown.open .nav-drop-btn .nd-caret { transform: rotate(180deg); }
+  .nav-drop-menu {
+    position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%) translateY(6px);
+    min-width: 128px; list-style: none;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);
+    padding: 6px; opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+    z-index: 120;
+  }
+  .nav-dropdown::after {
+    content: ''; position: absolute; left: -10px; right: -10px; top: 100%; height: 12px;
+  }
+  .nav-dropdown:hover .nav-drop-menu,
+  .nav-dropdown.open .nav-drop-menu {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+  .nav-drop-menu a {
+    display: block; padding: 7px 12px !important; border-radius: 6px;
+    font-size: 13px !important; color: var(--text-secondary);
+  }
+  .nav-drop-menu a::after { display: none !important; }
+  .nav-drop-menu a:hover, .nav-drop-menu a.active {
+    background: var(--primary-bg); color: var(--primary);
   }
   nav .nav-links a::after {
     content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px;
@@ -401,6 +437,96 @@
   .blog-filter-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
   .blog-filter-btn .bf-count { font-size: 11px; opacity: .75; margin-left: 4px; }
   .blog-card[hidden] { display: none; }
+  .filter-search-row {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    max-width: 900px; margin: 0 auto var(--space-lg); flex-wrap: wrap;
+  }
+  .filter-search {
+    flex: 1 1 280px; max-width: 420px; min-width: 0;
+    font: inherit; font-size: var(--fs-small); padding: 9px 14px;
+    color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .filter-search:focus {
+    border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-subtle);
+  }
+  .filter-count { font-size: var(--fs-mini); color: var(--text-muted); white-space: nowrap; }
+  .filter-empty {
+    grid-column: 1 / -1; text-align: center; padding: 36px 16px;
+    color: var(--text-muted); font-size: var(--fs-small);
+    border: 1px dashed var(--border); border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .filter-empty[hidden] { display: none; }
+  .contact-btn { font: inherit; cursor: pointer; }
+  .tech-tools { max-width: 900px; margin: 0 auto var(--space-lg); }
+  .toolbox-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    flex-wrap: wrap; max-width: 900px; margin: var(--space-xl) auto 0;
+    padding: 20px 24px; border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--primary-bg), var(--surface));
+    border: 1px solid var(--primary-light);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none; color: inherit;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .toolbox-banner:hover {
+    transform: translateY(-3px); border-color: var(--primary);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .tb-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .tb-desc { font-size: var(--fs-small); color: var(--text-secondary); line-height: 1.6; }
+  .tb-cta {
+    flex: none; font-size: var(--fs-small); font-weight: 600;
+    padding: 8px 16px; border-radius: 999px;
+    background: var(--primary); color: #fff; white-space: nowrap;
+  }
+  .article-toc {
+    background: var(--primary-bg); border: 1px solid var(--primary-light);
+    border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 18px;
+  }
+  .article-toc .toc-title {
+    font-size: 11.5px; font-weight: 700; color: var(--primary);
+    letter-spacing: .5px; margin-bottom: 8px;
+  }
+  .article-toc .toc-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .article-toc button {
+    font: inherit; font-size: 12px; color: var(--text-secondary);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 999px; padding: 3px 10px; cursor: pointer; transition: .18s;
+  }
+  .article-toc button:hover { border-color: var(--primary); color: var(--primary); }
+  .article-pager {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-light);
+  }
+  .pager-btn {
+    font: inherit; text-align: left; cursor: pointer;
+    padding: 10px 12px; border-radius: var(--radius-sm);
+    background: var(--bg); border: 1px solid var(--border-light);
+    color: var(--text); transition: .18s; min-width: 0;
+  }
+  .pager-btn:hover { border-color: var(--primary); background: var(--primary-bg); }
+  .pager-btn.next { text-align: right; }
+  .pager-btn .pg-label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
+  .pager-btn .pg-title {
+    display: block; font-size: 12.5px; font-weight: 600;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .pager-spacer { min-height: 1px; }
+  .ref-copy-btn {
+    font: inherit; font-size: 11.5px; font-weight: 600;
+    padding: 4px 10px; border-radius: 20px; cursor: pointer;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text-secondary); transition: .18s; white-space: nowrap;
+  }
+  .ref-copy-btn:hover { border-color: var(--primary); color: var(--primary); }
+  @media (max-width: 640px) {
+    .article-pager { grid-template-columns: 1fr; }
+    .pager-btn.next { text-align: left; }
+    .toolbox-banner { padding: 16px; }
+  }
   .blog-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -1155,6 +1281,20 @@
       border-bottom: 1px solid var(--border-light);
     }
     .nav-links a::after { display: none; }
+    .nav-drop-btn {
+      width: 100%; justify-content: space-between;
+      padding: 14px 0; font-size: 16px; font-weight: 600;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .nav-drop-menu {
+      position: static; transform: none; opacity: 1; visibility: visible; pointer-events: auto;
+      display: none; box-shadow: none; border: none; background: transparent;
+      padding: 2px 0 6px 14px; min-width: 0;
+    }
+    .nav-dropdown:hover .nav-drop-menu { transform: none; }
+    .nav-dropdown.open .nav-drop-menu { display: block; }
+    .nav-drop-menu a { padding: 10px 0 !important; font-size: 14.5px !important; font-weight: 500; }
+    .nav-dropdown::after { display: none; }
   }
 
   /* ==================== 响应式 — 平板 (768-900) ==================== */
@@ -1348,6 +1488,43 @@
       transition-duration: 0.01ms !important;
     }
   }
+  /* ==================== 打印 / 导出简历 PDF ==================== */
+  @media print {
+    @page { margin: 12mm 14mm; }
+    body { background: #fff !important; color: #111 !important; font-size: 11px; line-height: 1.55; }
+    .skip-link, .reading-progress, nav, .back-to-top, .modal-overlay,
+    #articles, #guides, #travel, #scenic, #guestbook, footer,
+    .contact-btn, .tech-tools, .toolbox-banner,
+    .hero::before, .hero::after, .hero-avatar::after { display: none !important; }
+    .hero { margin-top: 0 !important; padding: 0 0 12px !important; max-width: none !important; flex-direction: row; text-align: left; gap: 18px; border-bottom: 2px solid #165DFF; }
+    .hero-avatar { width: 64px; height: 64px; font-size: 24px; box-shadow: none !important; }
+    .hero-info { margin-top: 0 !important; }
+    .hero-info h1 { font-size: 24px !important; background: none !important; -webkit-text-fill-color: #111 !important; color: #111 !important; letter-spacing: 2px; }
+    .hero-info .subtitle { padding: 2px 10px; background: #eef4ff !important; color: #165DFF !important; }
+    .hero-info .desc { margin: 6px 0 0 !important; max-width: none !important; font-size: 11.5px; color: #333 !important; }
+    .hero-info .contact-row { justify-content: flex-start !important; margin-top: 8px !important; }
+    .hero-info .contact-item { box-shadow: none !important; border: 1px solid #cbd5e1 !important; padding: 3px 10px !important; color: #111 !important; }
+    .section { opacity: 1 !important; transform: none !important; padding: 14px 0 !important; max-width: none !important; }
+    .section-header { text-align: left !important; margin-bottom: 10px !important; }
+    .section-header h2 { font-size: 15px !important; padding-bottom: 4px !important; }
+    .section-header h2::after { left: 0 !important; transform: none !important; width: 28px !important; height: 2px !important; }
+    .section-header .section-desc { display: none !important; }
+    .timeline { max-width: none !important; padding-left: 22px !important; }
+    .timeline-card, .project-card {
+      box-shadow: none !important; border: 1px solid #e2e8f0 !important;
+      padding: 10px 14px !important; break-inside: avoid; page-break-inside: avoid;
+      background: #fff !important;
+    }
+    .project-grid { display: grid !important; grid-template-columns: 1fr !important; max-width: none !important; gap: 10px !important; }
+    .project-card .pc-desc, .timeline-card .tl-work-list li, .project-card .pc-highlights li { color: #222 !important; font-size: 10.5px !important; }
+    .tech-grid { display: flex !important; flex-wrap: wrap !important; gap: 6px !important; max-width: none !important; }
+    .tech-chip {
+      flex-direction: row !important; padding: 3px 10px !important; border-radius: 999px !important;
+      border: 1px solid #cbd5e1 !important; box-shadow: none !important; transform: none !important;
+      font-size: 10.5px !important; background: #f8fafc !important; color: #111 !important;
+    }
+    .tech-chip .tc-icon { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -1366,13 +1543,18 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#home">首页</a></li>
         <li><a href="#articles">文章</a></li>
-        <li><a href="#work">工作经历</a></li>
-        <li><a href="#education">教育经历</a></li>
-        <li><a href="#projects">项目经历</a></li>
+        <li><a href="#work">经历</a></li>
+        <li><a href="#projects">项目</a></li>
         <li><a href="#techstack">技术栈</a></li>
-        <li><a href="#guides">生活指南</a></li>
-        <li><a href="#travel">旅行足迹</a></li>
-        <li><a href="#scenic">名山大川</a></li>
+        <li><a href="guides/vision-tools.html" target="_blank" rel="noopener">工具箱</a></li>
+        <li class="nav-dropdown" id="lifeDropdown">
+          <button type="button" class="nav-drop-btn" id="lifeDropBtn" aria-expanded="false" aria-haspopup="true">生活 <span class="nd-caret">▾</span></button>
+          <ul class="nav-drop-menu" id="lifeDropMenu" aria-label="生活子菜单">
+            <li><a href="#guides">生活指南</a></li>
+            <li><a href="#travel">旅行足迹</a></li>
+            <li><a href="#scenic">名山大川</a></li>
+          </ul>
+        </li>
         <li><a href="#guestbook">留言板</a></li>
       </ul>
       <button class="theme-toggle" id="themeToggle" aria-label="切换暗色/亮色模式" title="切换主题">🌙</button>
@@ -1400,6 +1582,7 @@
         <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
         cheng66da@163.com
       </a>
+      <button type="button" class="contact-item contact-btn" onclick="window.print()">🖨️ 打印 / 导出简历</button>
     </div>
   </div>
 </section>
@@ -1411,6 +1594,10 @@
     <div class="section-desc">记录学习过程中的思考与实践</div>
   </div>
   <div class="blog-filters" id="blogFilters" role="tablist" aria-label="文章分类筛选"></div>
+  <div class="filter-search-row">
+    <input type="search" id="articleSearch" class="filter-search" placeholder="搜索文章标题、摘要或正文关键词，如 Halcon / VisionPro / YOLO" aria-label="搜索技术文章">
+    <span class="filter-count" id="articleCount" aria-live="polite"></span>
+  </div>
   <div class="blog-grid">
     <article class="blog-card" data-article-id="9">
       <div class="blog-card-body">
@@ -1449,7 +1636,7 @@
       <div class="blog-card-body">
         <div class="bc-date">
           <span>2026-10-22</span>
-          <span class="bc-tag">视觉检测</span>
+          <span class="bc-tag">机器视觉</span>
         </div>
         <h3>VisionPro 二次开发入门：ToolBlock 脚本与 .NET 上位机</h3>
         <p class="bc-desc">从 ToolBlock 高级脚本到 C# 加载 .vpp、读写输入输出，再到上位机与 HMI 通信的完整路线。</p>
@@ -1471,7 +1658,7 @@
       <div class="blog-card-body">
         <div class="bc-date">
           <span>2026-10-09</span>
-          <span class="bc-tag">大模型</span>
+          <span class="bc-tag">AI 工具</span>
         </div>
         <h3>国内外主流大模型介绍</h3>
         <p class="bc-desc">一文了解 GPT、Claude、Gemini、Llama 和 DeepSeek、通义、Kimi、GLM，附按需求选型建议。</p>
@@ -1482,7 +1669,7 @@
       <div class="blog-card-body">
         <div class="bc-date">
           <span>2026-06-15</span>
-          <span class="bc-tag">计算机视觉</span>
+          <span class="bc-tag">机器视觉</span>
         </div>
         <h3>YOLO11 在边缘设备上的部署实践</h3>
         <p class="bc-desc">从模型训练、ONNX 导出到 Orange Pi 端侧推理的完整流程，包含性能优化与常见问题解决方案。</p>
@@ -1493,7 +1680,7 @@
       <div class="blog-card-body">
         <div class="bc-date">
           <span>2026-05-20</span>
-          <span class="bc-tag">视觉检测</span>
+          <span class="bc-tag">机器视觉</span>
         </div>
         <h3>VisionPro 新手入门：从零搭建硬币检测系统</h3>
         <p class="bc-desc">面向零基础新手，从拖拽控件到 PMAlign 模板匹配、Blob 分析，一步步搭建第一个硬币检测系统。</p>
@@ -1504,7 +1691,7 @@
       <div class="blog-card-body">
         <div class="bc-date">
           <span>2026-04-08</span>
-          <span class="bc-tag">Linux</span>
+          <span class="bc-tag">工程基础</span>
         </div>
         <h3>AI 开发者必备的 Linux 命令行技巧</h3>
         <p class="bc-desc">文件操作、进程管理、GPU 监控、远程连接等 AI 开发场景下的高频命令整理与最佳实践。</p>
@@ -1515,13 +1702,14 @@
       <div class="blog-card-body">
         <div class="bc-date">
           <span>2026-03-12</span>
-          <span class="bc-tag">数据库</span>
+          <span class="bc-tag">工程基础</span>
         </div>
         <h3>MySQL 实用速查：数据类型、常用语句与增删改查</h3>
         <p class="bc-desc">新手向速查：数据类型有哪些、常用 SQL 语句、增删改查命令行，附索引与事务两个面试高频点。</p>
         <span class="bc-more">阅读全文 <span class="bc-arrow">→</span></span>
       </div>
     </article>
+    <div class="filter-empty" id="articleEmpty" hidden>没有找到匹配的文章，换个关键词试试</div>
   </div>
 </section>
 
@@ -1658,9 +1846,23 @@
     <h2><span class="sec-num">05</span>技术栈</h2>
     <div class="section-desc">点击每个技术卡片，查看详细介绍与实用命令指南</div>
   </div>
+  <div class="tech-tools">
+    <div class="blog-filters" id="techFilters" role="tablist" aria-label="技术栈分类筛选"></div>
+    <div class="filter-search-row" style="margin-bottom:0">
+      <input type="search" id="techSearch" class="filter-search" placeholder="搜索技术名称、协议或命令，如 Modbus / HObject / docker" aria-label="搜索技术栈">
+      <span class="filter-count" id="techCount" aria-live="polite"></span>
+    </div>
+  </div>
   <div class="tech-grid" id="techGrid">
     <div class="tech-loading">加载中...</div>
   </div>
+  <a class="toolbox-banner" href="guides/vision-tools.html" target="_blank" rel="noopener">
+    <div>
+      <div class="tb-title">📐 视觉工程师在线工具箱</div>
+      <div class="tb-desc">相机/镜头选型计算器 · Modbus 32 位浮点四字节序双向换算 · RTU CRC16 校验码生成 · 运动拖影与景深估算</div>
+    </div>
+    <span class="tb-cta">立即使用 →</span>
+  </a>
 </section>
 
 <!-- ===== 生活指南 ===== -->
@@ -1857,6 +2059,7 @@
       <a href="#articles">文章</a>
       <a href="#projects">项目</a>
       <a href="#techstack">技术栈</a>
+      <a href="guides/vision-tools.html" target="_blank" rel="noopener">工具箱</a>
       <a href="#guides">生活指南</a>
       <a href="#guestbook">留言板</a>
       <a href="https://github.com/hahaaixuexi/cblog" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -1929,8 +2132,31 @@
 
   // Close menu when a link is clicked
   navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
+    link.addEventListener('click', () => {
+      closeMenu();
+      if (window.closeLifeDropdown) window.closeLifeDropdown();
+    });
   });
+
+  // 生活 ▾ 下拉菜单（桌面悬停/点击切换，窄屏抽屉内展开）
+  const lifeDropdown = document.getElementById('lifeDropdown');
+  const lifeDropBtn = document.getElementById('lifeDropBtn');
+  function closeLifeDropdown() {
+    if (!lifeDropdown || !lifeDropBtn) return;
+    lifeDropdown.classList.remove('open');
+    lifeDropBtn.setAttribute('aria-expanded', 'false');
+  }
+  window.closeLifeDropdown = closeLifeDropdown;
+  if (lifeDropdown && lifeDropBtn) {
+    lifeDropBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const on = lifeDropdown.classList.toggle('open');
+      lifeDropBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+    document.addEventListener('click', (e) => {
+      if (!lifeDropdown.contains(e.target)) closeLifeDropdown();
+    });
+  }
 
   // Close menu on resize (desktop)
   window.addEventListener('resize', () => {
@@ -2624,7 +2850,7 @@ Console.WriteLine($"找到 {count} 个目标，第一个中心 ({row[0]}, {col[0
 <p>Halcon 的算子有上千个，日常检测真正用到的就是这二十来个。把这一套吃透，换到 VisionPro 或 OpenCV 也能举一反三——算法思想是通的，不同的只是 API 长什么样。</p>`
   },
   {
-    id: 8, date: "2026-10-22", tag: "视觉检测",
+    id: 8, date: "2026-10-22", tag: "机器视觉",
     title: "VisionPro 二次开发入门：ToolBlock 脚本与 .NET 上位机",
     summary: "从在 ToolBlock 里写高级脚本，到用 C# 加载 .vpp、读写输入输出终端，再到和上位机/HMI 通信的完整二开路线。",
     readTime: "9 分钟",
@@ -2768,7 +2994,7 @@ CogSerializer.SaveObjectToFile(toolBlock, "coin_v2.vpp");</code></pre></div>
 <p>国内 Agent 工具已经够日常用了，新手从通义灵码或豆包 MarsCode 起步最省心。想追求更强的编程体验，再上 Claude Code、Cursor 这类付费/海外的工具。核心思路：先用免费的把流程跑熟，再按需升级。</p>`
   },
   {
-    id: 2, date: "2026-10-09", tag: "大模型",
+    id: 2, date: "2026-10-09", tag: "AI 工具",
     title: "国内外主流大模型介绍",
     summary: "一文了解 GPT、Claude、Gemini、Llama 和 DeepSeek、通义、Kimi、GLM，附按需求选型建议。",
     readTime: "8 分钟",
@@ -2805,7 +3031,7 @@ CogSerializer.SaveObjectToFile(toolBlock, "coin_v2.vpp");</code></pre></div>
 <p>国外模型（GPT、Claude、Gemini、Llama）是标杆，国内模型（DeepSeek、通义、Kimi、GLM、文心、豆包）已经能覆盖绝大多数日常场景，免费额度多、不用特殊网络。普通用户从国内模型入门完全够用，写代码可以优先试 DeepSeek 或 Claude。</p>`
   },
   {
-    id: 3, date: "2026-06-15", tag: "计算机视觉",
+    id: 3, date: "2026-06-15", tag: "机器视觉",
     title: "YOLO11 在边缘设备上的部署实践",
     summary: "从模型训练、ONNX 导出到 Orange Pi 端侧推理的完整流程，包含性能优化与常见问题解决方案。",
     readTime: "8 分钟",
@@ -2881,7 +3107,7 @@ while True:
 <p>从训练到部署的全流程走下来，最大感受是：模型训练是第一步，真正能跑在边缘设备上才是工程能力的体现。ONNX 作为中间格式极大地降低了跨平台部署的门槛，建议每个做 AI 应用的同学都掌握。</p>`
   },
   {
-    id: 4, date: "2026-05-20", tag: "视觉检测",
+    id: 4, date: "2026-05-20", tag: "机器视觉",
     title: "VisionPro 新手入门：从零搭建硬币检测系统",
     summary: "面向零基础新手，从拖拽控件到 PMAlign 模板匹配、Blob 分析，一步步搭建第一个硬币检测系统。",
     readTime: "6 分钟",
@@ -2937,7 +3163,7 @@ while True:
 <p>对新手来说，VisionPro 比 OpenCV 好上手太多——拖控件、连线、调参，不用写代码就能出结果。先把硬币识别跑通，把 PMAlign 和 Blob 玩熟，工业视觉就算入门了。记住一条：图像预处理没做好，后面算法再强也白搭。</p>`
   },
   {
-    id: 5, date: "2026-04-08", tag: "Linux",
+    id: 5, date: "2026-04-08", tag: "工程基础",
     title: "AI 开发者必备的 Linux 命令行技巧",
     summary: "文件操作、进程管理、GPU 监控、远程连接等 AI 开发场景下的高频命令整理与最佳实践。",
     readTime: "5 分钟",
@@ -2997,7 +3223,7 @@ tmux attach -t train         # 重新连接回会话</code></pre></div>
 <p>AI 开发者的日常工作 80% 在命令行里：连服务器、跑训练、看日志、传文件、查 GPU。以上命令熟练掌握后，效率至少翻倍。</p>`
   },
   {
-    id: 6, date: "2026-03-12", tag: "数据库",
+    id: 6, date: "2026-03-12", tag: "工程基础",
     title: "MySQL 实用速查：数据类型、常用语句与增删改查",
     summary: "新手向速查：数据类型有哪些、常用 SQL 语句、增删改查命令行，附索引与事务两个面试高频点。",
     readTime: "7 分钟",
@@ -3104,8 +3330,32 @@ TRUNCATE TABLE users;</code></pre></div>
     });
   });
 
-  // 文章分类筛选
+  // 文章分类筛选 + 关键词搜索联动
   const filterBox = document.getElementById('blogFilters');
+  const searchInput = document.getElementById('articleSearch');
+  const countBox = document.getElementById('articleCount');
+  const emptyBox = document.getElementById('articleEmpty');
+  const searchTextMap = new Map();
+  blogArticles.forEach(a => {
+    const plain = (a.content || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    searchTextMap.set(a.id, (a.title + ' ' + a.summary + ' ' + a.tag + ' ' + plain).toLowerCase());
+  });
+  let activeTag = '全部';
+  function applyBlogFilter() {
+    const kw = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(c => {
+      const id = Number(c.dataset.articleId);
+      const t = (c.querySelector('.bc-tag')?.textContent || '').trim();
+      const matchTag = activeTag === '全部' || t === activeTag;
+      const matchKw = !kw || (searchTextMap.get(id) || '').includes(kw);
+      const visible = matchTag && matchKw;
+      c.hidden = !visible;
+      if (visible) shown++;
+    });
+    if (countBox) countBox.textContent = '共 ' + shown + ' 篇';
+    if (emptyBox) emptyBox.hidden = shown > 0;
+  }
   if (filterBox && cards.length) {
     const counts = new Map();
     cards.forEach(c => {
@@ -3120,18 +3370,17 @@ TRUNCATE TABLE users;</code></pre></div>
     filterBox.addEventListener('click', e => {
       const btn = e.target.closest('.blog-filter-btn');
       if (!btn) return;
-      const target = btn.dataset.tag;
+      activeTag = btn.dataset.tag;
       filterBox.querySelectorAll('.blog-filter-btn').forEach(b => {
         const on = b === btn;
         b.classList.toggle('active', on);
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
-      cards.forEach(c => {
-        const t = (c.querySelector('.bc-tag')?.textContent || '').trim();
-        c.hidden = target !== '全部' && t !== target;
-      });
+      applyBlogFilter();
     });
   }
+  if (searchInput) searchInput.addEventListener('input', applyBlogFilter);
+  applyBlogFilter();
 })();
 
 // ==================== LOAD TECH DATA & RENDER ====================
@@ -3734,6 +3983,10 @@ window.BlogApp = (function() {
 
   // ---- 技术栈弹窗 ----
   function openModal(tech) {
+    const shareUrl = location.href.split('#')[0] + '#tech-' + tech.id;
+    currentShareUrl = shareUrl;
+    try { history.replaceState(null, '', '#tech-' + tech.id); } catch (e) {}
+
     modalTitle.textContent = tech.icon + ' ' + tech.name + ' — 命令速查手册';
 
     const sectionCount = tech.sections.length;
@@ -3746,6 +3999,7 @@ window.BlogApp = (function() {
       '<div class="ref-meta">' +
       '<span>' + sectionCount + ' 个章节</span>' +
       '<span>' + codeCount + ' 个代码示例</span>' +
+      '<button type="button" class="ref-copy-btn" onclick="BlogApp.copyTechLink(event)">复制速查链接</button>' +
       '</div></div>';
 
     tech.sections.forEach((sec, i) => {
@@ -3774,6 +4028,26 @@ window.BlogApp = (function() {
 
   function closeModal() {
     setModalOpen(overlay, modalBody, false);
+    if (/^#tech-[a-z0-9-]+$/i.test(location.hash)) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
+  }
+
+  function copyTechLink(e) {
+    const btn = e.target;
+    copyTextFallback(currentShareUrl || location.href).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '已复制!';
+      setTimeout(() => { btn.textContent = orig; }, 1500);
+    }).catch(() => {
+      btn.textContent = '复制失败';
+      setTimeout(() => { btn.textContent = '复制速查链接'; }, 1500);
+    });
+  }
+
+  function openArticleById(id) {
+    const found = blogArticles.find(a => a.id === Number(id));
+    if (found) openBlogModal(found);
   }
 
   // ---- 博客文章弹窗 ----
@@ -3807,6 +4081,36 @@ window.BlogApp = (function() {
     currentShareUrl = shareUrl;
     try { history.replaceState(null, '', '#article-' + article.id); } catch (e) {}
 
+    // 自动提取 <h2> 生成文内快速目录
+    const tocItems = [];
+    contentWithLang = contentWithLang.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner) => {
+      const idx = tocItems.length;
+      const text = inner.replace(/<[^>]+>/g, '').trim();
+      const hid = 'art-h-' + idx;
+      tocItems.push({ id: hid, text });
+      return '<h2 id="' + hid + '">' + inner + '</h2>';
+    });
+    const tocHtml = tocItems.length >= 2
+      ? '<nav class="article-toc" aria-label="文章目录"><div class="toc-title">📑 文内目录</div><div class="toc-list">' +
+        tocItems.map(it => '<button type="button" data-target="' + it.id + '">' + it.text.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</button>').join('') +
+        '</div></nav>'
+      : '';
+
+    // 上一篇 / 下一篇
+    const curIdx = blogArticles.findIndex(a => a.id === article.id);
+    const prevArt = curIdx > 0 ? blogArticles[curIdx - 1] : null;
+    const nextArt = curIdx >= 0 && curIdx < blogArticles.length - 1 ? blogArticles[curIdx + 1] : null;
+    const pagerHtml = (prevArt || nextArt)
+      ? '<div class="article-pager">' +
+        (prevArt
+          ? '<button type="button" class="pager-btn prev" onclick="BlogApp.openArticleById(' + prevArt.id + ')"><span class="pg-label">← 上一篇</span><span class="pg-title">' + prevArt.title.replace(/</g, '&lt;') + '</span></button>'
+          : '<div class="pager-spacer"></div>') +
+        (nextArt
+          ? '<button type="button" class="pager-btn next" onclick="BlogApp.openArticleById(' + nextArt.id + ')"><span class="pg-label">下一篇 →</span><span class="pg-title">' + nextArt.title.replace(/</g, '&lt;') + '</span></button>'
+          : '<div class="pager-spacer"></div>') +
+        '</div>'
+      : '';
+
     blogModalTitle.innerHTML = article.title;
     blogModalBody.innerHTML =
       '<div class="blog-article">' +
@@ -3815,13 +4119,22 @@ window.BlogApp = (function() {
       '<span>&#127991; ' + article.tag + '</span>' +
       '<span>&#9202; ' + (article.readTime || '5 分钟') + '阅读</span>' +
       '</div>' +
+      tocHtml +
       contentWithLang +
       '<div class="share-row">' +
       '<span class="share-label">分享:</span>' +
       '<a class="share-btn" href="https://service.weibo.com/share/share.php?url=' + encodeURIComponent(shareUrl) + '&title=' + encodeURIComponent(article.title) + '" target="_blank" rel="noopener noreferrer">微博</a>' +
       '<a class="share-btn" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(article.title) + '%20' + encodeURIComponent(shareUrl) + '" target="_blank" rel="noopener noreferrer">Twitter</a>' +
       '<button class="share-btn" onclick="BlogApp.copyArticleLink(event)">复制链接</button>' +
-      '</div></div>';
+      '</div>' +
+      pagerHtml +
+      '</div>';
+    blogModalBody.querySelectorAll('.article-toc button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = blogModalBody.querySelector('#' + btn.dataset.target);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
     setModalOpen(blogOverlay, blogModalBody, true);
   }
 
@@ -3949,14 +4262,19 @@ window.BlogApp = (function() {
   // ---- 渲染技术栈网格（供外部调用）----
   function renderTechGrid(data) {
     const grid = document.getElementById('techGrid');
+    if (!grid) return;
     grid.innerHTML = '';
+    if (!data.length) {
+      grid.innerHTML = '<div class="filter-empty">没有找到匹配的技术卡片，换个关键词或分类试试</div>';
+      return;
+    }
     data.forEach((tech, i) => {
       const chip = document.createElement('div');
       chip.className = 'tech-chip';
       chip.setAttribute('tabindex', '0');
       chip.setAttribute('role', 'button');
-      chip.style.animationDelay = i * 0.05 + 's';
-      chip.style.animation = 'fadeInUp .4s ease both';
+      chip.style.animationDelay = Math.min(i, 12) * 0.03 + 's';
+      chip.style.animation = 'fadeInUp .35s ease both';
       chip.innerHTML = '<div class="tc-icon" style="background:' + tech.color + '">' + tech.icon + '</div><span>' + tech.name + '</span>';
       chip.addEventListener('click', () => openModal(tech));
       chip.addEventListener('keydown', (e) => {
@@ -3983,8 +4301,10 @@ window.BlogApp = (function() {
     closeModal: closeModal,
     closeBlogModal: closeBlogModal,
     openBlogModal: openBlogModal,
+    openArticleById: openArticleById,
     copyCode: copyCode,
     copyArticleLink: copyArticleLink,
+    copyTechLink: copyTechLink,
     renderTechGrid: renderTechGrid
   };
 })();
@@ -3997,26 +4317,88 @@ window.openBlogModal = window.BlogApp.openBlogModal;
 window.copyCode = window.BlogApp.copyCode;
 window.renderTechGrid = window.BlogApp.renderTechGrid;
 
-// 初始化技术栈网格
-window.BlogApp.renderTechGrid(techStackData);
+// 初始化技术栈分类筛选与搜索
+(function initTechFilters() {
+  const TECH_CAT_MAP = {
+    visionpro: '工业视觉', halcon: '工业视觉', visionmaster: '工业视觉',
+    hikcamera: '工业视觉', imaging: '工业视觉', zmc: '工业视觉',
+    'halcon-dl': '深度学习与 AI', 'vm-dl': '深度学习与 AI', yolo: '深度学习与 AI', python: '深度学习与 AI',
+    csharp: '上位机开发', winform: '上位机开发', wpf: '上位机开发', cpp: '上位机开发',
+    omron: '工业通讯', modbus: '工业通讯', tcpio: '工业通讯', s7: '工业通讯',
+    linux: '基础与运维', mysql: '基础与运维', git: '基础与运维',
+    docker: '基础与运维', orangepi: '基础与运维', xshell: '基础与运维'
+  };
+  const CAT_ORDER = ['全部', '工业视觉', '深度学习与 AI', '上位机开发', '工业通讯', '基础与运维'];
+  const searchTexts = new Map();
+  techStackData.forEach(t => {
+    t.cat = TECH_CAT_MAP[t.id] || '基础与运维';
+    const body = (t.sections || []).map(s =>
+      s.title + ' ' + (s.content || []).map(c => (c.code || c.text || '').replace(/<[^>]+>/g, ' ')).join(' ')
+    ).join(' ');
+    searchTexts.set(t.id, (t.name + ' ' + t.desc + ' ' + t.cat + ' ' + body).toLowerCase());
+  });
 
-// Escape key — 同时处理弹窗与移动端菜单
+  const filterBox = document.getElementById('techFilters');
+  const searchInput = document.getElementById('techSearch');
+  const countBox = document.getElementById('techCount');
+  let activeCat = '全部';
+
+  function apply() {
+    const kw = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    const list = techStackData.filter(t => {
+      if (activeCat !== '全部' && t.cat !== activeCat) return false;
+      if (kw && !(searchTexts.get(t.id) || '').includes(kw)) return false;
+      return true;
+    });
+    if (countBox) countBox.textContent = '共 ' + list.length + ' 项';
+    window.BlogApp.renderTechGrid(list);
+  }
+
+  if (filterBox) {
+    filterBox.innerHTML = CAT_ORDER.map((cat, i) => {
+      const n = cat === '全部' ? techStackData.length : techStackData.filter(t => t.cat === cat).length;
+      return '<button type="button" class="blog-filter-btn' + (i === 0 ? ' active' : '') + '" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') + '" data-cat="' + cat + '">' + cat + '<span class="bf-count">' + n + '</span></button>';
+    }).join('');
+    filterBox.addEventListener('click', e => {
+      const btn = e.target.closest('.blog-filter-btn');
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      filterBox.querySelectorAll('.blog-filter-btn').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      apply();
+    });
+  }
+  if (searchInput) searchInput.addEventListener('input', apply);
+  apply();
+})();
+
+// Escape key — 同时处理弹窗、移动端菜单与下拉菜单
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     window.BlogApp.closeModal();
     window.BlogApp.closeBlogModal();
     if (window.closeMobileMenu) window.closeMobileMenu();
+    if (window.closeLifeDropdown) window.closeLifeDropdown();
   }
 });
 
-// 深链接打开文章（#article-<id>）
+// 深链接打开文章（#article-<id>）或技术速查卡（#tech-<id>）
 (function() {
   function openFromHash() {
-    const m = location.hash.match(/^#article-(\d+)$/);
-    if (!m) return;
-    const id = Number(m[1]);
-    const article = blogArticles.find(a => a.id === id);
-    if (article) window.BlogApp.openBlogModal(article);
+    const ma = location.hash.match(/^#article-(\d+)$/);
+    if (ma) {
+      const article = blogArticles.find(a => a.id === Number(ma[1]));
+      if (article) window.BlogApp.openBlogModal(article);
+      return;
+    }
+    const mt = location.hash.match(/^#tech-([a-z0-9-]+)$/i);
+    if (mt) {
+      const tech = techStackData.find(t => t.id === mt[1]);
+      if (tech) window.BlogApp.openModal(tech);
+    }
   }
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
@@ -4052,8 +4434,12 @@ backToTopBtn.addEventListener('click', () => {
     if (sections.length && window.innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
       current = sections[sections.length - 1].getAttribute('id');
     }
+    const navTarget = current === 'education' ? 'work' : current;
+    const inLife = current === 'guides' || current === 'travel' || current === 'scenic';
+    const lifeDropBtn = document.getElementById('lifeDropBtn');
+    if (lifeDropBtn) lifeDropBtn.classList.toggle('active', inLife);
     navLinksAll.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      a.classList.toggle('active', a.getAttribute('href') === '#' + navTarget || a.getAttribute('href') === '#' + current);
     });
     ticking = false;
   }

@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>视觉工程师在线工具箱 · 镜头选型 / Modbus 换算 / CRC16 / 景深拖影</title>
+<meta name="description" content="机器视觉与工业上位机常用纯前端小工具：工业相机/镜头选型计算器、Modbus 32 位浮点/整数与双寄存器四字节序双向换算、Modbus RTU CRC16 校验码与报文拆解、运动拖影最大曝光与景深快速估算。">
+<link rel="canonical" href="https://hahaaixuexi.github.io/cblog/guides/vision-tools.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23165DFF'/><stop offset='1' stop-color='%234080FF'/></linearGradient></defs><circle cx='16' cy='16' r='16' fill='url(%23g)'/><text x='16' y='22' text-anchor='middle' fill='white' font-size='15' font-weight='700' font-family='system-ui'>CL</text></svg>" type="image/svg+xml">
+<script>
+(function(){try{var s=localStorage.getItem('theme');if(s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+</script>
+<style>
+  :root {
+    --primary: #165DFF;
+    --primary-hover: #0E42D2;
+    --primary-light: #E8F3FF;
+    --primary-bg: #F2F7FF;
+    --bg: #F5F7FA;
+    --surface: #FFFFFF;
+    --surface-2: #F8FAFC;
+    --text: #1D2129;
+    --text-2: #4E5969;
+    --muted: #86909C;
+    --border: #E5E6EB;
+    --border-light: #EFF1F5;
+    --ok: #0F7B6C;
+    --ok-bg: #E6F4F0;
+    --warn: #B45309;
+    --warn-bg: #FEF3C7;
+    --bad: #B91C1C;
+    --bad-bg: #FEE2E2;
+    --shadow: 0 2px 10px rgba(15, 23, 42, .05), 0 1px 2px rgba(15, 23, 42, .04);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --mono: "JetBrains Mono", "Fira Code", "Cascadia Code", "SF Mono", Consolas, monospace;
+  }
+  [data-theme="dark"] {
+    --primary: #4080FF;
+    --primary-hover: #5C9AFF;
+    --primary-light: #1A2A4A;
+    --primary-bg: #0D1B36;
+    --bg: #0A0C10;
+    --surface: #14161C;
+    --surface-2: #1A1D25;
+    --text: #E4E7EC;
+    --text-2: #A0A7B8;
+    --muted: #6B7280;
+    --border: #2D3040;
+    --border-light: #1E2030;
+    --ok: #34D399;
+    --ok-bg: rgba(16, 185, 129, .14);
+    --warn: #FBBF24;
+    --warn-bg: rgba(245, 158, 11, .14);
+    --bad: #F87171;
+    --bad-bg: rgba(239, 68, 68, .14);
+    --shadow: 0 4px 16px rgba(0, 0, 0, .45);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  section[id] { scroll-margin-top: 72px; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background .25s, color .25s;
+  }
+
+  /* 顶部导航 */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, .86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-light);
+  }
+  [data-theme="dark"] .topbar { background: rgba(20, 22, 28, .86); }
+  .topbar-inner {
+    max-width: 1120px; margin: 0 auto; padding: 0 20px; height: 56px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .back-home {
+    flex: none; text-decoration: none; font-size: 12.5px; font-weight: 600;
+    color: var(--text-2); border: 1px solid var(--border); background: var(--surface);
+    padding: 5px 12px; border-radius: 999px; white-space: nowrap; transition: .18s;
+  }
+  .back-home:hover { border-color: var(--primary); color: var(--primary); }
+  .brand { font-size: 15px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .nav-links {
+    display: flex; align-items: center; gap: 4px; margin-left: auto;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 13px; font-weight: 500;
+    color: var(--text-2); padding: 6px 11px; border-radius: 999px;
+    white-space: nowrap; transition: .18s;
+  }
+  .nav-links a:hover { background: var(--primary-bg); color: var(--primary); }
+  .theme-toggle {
+    flex: none; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); cursor: pointer; font-size: 15px;
+    display: grid; place-items: center; transition: .2s;
+  }
+  .theme-toggle:hover { border-color: var(--primary); transform: rotate(15deg); }
+
+  /* 容器与 Hero */
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .hero {
+    padding: 40px 0 24px;
+    text-align: center;
+  }
+  .hero .eyebrow {
+    display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--primary); background: var(--primary-bg);
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .hero h1 { font-size: clamp(24px, 4vw, 32px); font-weight: 800; letter-spacing: -.4px; }
+  .hero p { color: var(--text-2); max-width: 640px; margin: 10px auto 0; font-size: 14px; }
+
+  /* 工具卡片 */
+  .tool-card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .tool-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border-light);
+  }
+  .tool-head h2 {
+    font-size: 19px; font-weight: 750; display: flex; align-items: center; gap: 9px;
+  }
+  .tool-num {
+    display: inline-grid; place-items: center; width: 26px; height: 26px;
+    border-radius: 8px; background: var(--primary-bg); color: var(--primary);
+    font-size: 12px; font-weight: 800;
+  }
+  .tool-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+  /* 预设按钮 */
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .preset-btn {
+    font: inherit; font-size: 12px; font-weight: 600;
+    padding: 5px 11px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text-2); cursor: pointer; transition: .18s;
+  }
+  .preset-btn:hover, .preset-btn.active {
+    border-color: var(--primary); color: var(--primary); background: var(--primary-bg);
+  }
+
+  /* 表单布局 */
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; align-items: start; }
+  .grid-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grid-form-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .field label {
+    display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 5px;
+  }
+  .field .unit { color: var(--muted); font-weight: 500; }
+  .field input, .field select, .field textarea {
+    width: 100%; font: inherit; font-size: 13.5px;
+    padding: 9px 11px; color: var(--text); background: var(--surface-2);
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    outline: none; transition: border-color .18s, box-shadow .18s;
+    font-family: var(--mono);
+  }
+  .field select { font-family: var(--font); cursor: pointer; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--primary); box-shadow: 0 0 0 3px rgba(22, 93, 255, .12);
+  }
+  .field textarea { resize: vertical; min-height: 68px; line-height: 1.5; }
+  .field-hint { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+  /* 结果指标块 */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  }
+  .kpi {
+    background: var(--surface-2); border: 1px solid var(--border-light);
+    border-radius: 10px; padding: 11px 13px;
+  }
+  .kpi.highlight { background: var(--primary-bg); border-color: var(--primary-light); }
+  .kpi .k-label { font-size: 11.5px; color: var(--muted); margin-bottom: 3px; }
+  .kpi .k-val {
+    font-family: var(--mono); font-size: 17px; font-weight: 750; color: var(--text);
+    word-break: break-word;
+  }
+  .kpi.highlight .k-val { color: var(--primary); }
+  .kpi .k-sub { font-size: 11.5px; color: var(--text-2); margin-top: 2px; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 600; padding: 5px 11px;
+    border-radius: 999px; margin-top: 12px;
+  }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.bad { background: var(--bad-bg); color: var(--bad); }
+
+  /* 示意图 */
+  .diagram-box {
+    margin-top: 14px; background: var(--surface-2);
+    border: 1px solid var(--border-light); border-radius: 10px;
+    padding: 12px; text-align: center;
+  }
+  .diagram-box svg { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
+
+  /* 表格 */
+  .sub-panel {
+    background: var(--surface-2); border: 1px solid var(--border-light);
+    border-radius: 10px; padding: 16px;
+  }
+  .sub-panel h3 { font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+  .tbl-wrap { overflow-x: auto; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 460px; }
+  th, td {
+    text-align: left; padding: 9px 10px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  th { color: var(--muted); font-weight: 600; font-size: 11.5px; white-space: nowrap; }
+  td.mono { font-family: var(--mono); font-size: 12.5px; color: var(--text); }
+  tr:last-child td { border-bottom: none; }
+  .copy-btn {
+    font: inherit; font-size: 11.5px; font-weight: 600;
+    padding: 3px 9px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text-2); cursor: pointer; white-space: nowrap; transition: .15s;
+  }
+  .copy-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* CRC 结果区 */
+  .frame-out {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap;
+    background: var(--primary-bg); border: 1px solid var(--primary-light);
+    border-radius: 10px; padding: 12px 14px; margin-top: 12px;
+  }
+  .frame-out code {
+    font-family: var(--mono); font-size: 15px; font-weight: 700;
+    color: var(--primary); word-break: break-all;
+  }
+  .byte-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .byte-pill {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; font-size: 11.5px;
+  }
+  .byte-pill b { display: block; font-family: var(--mono); font-size: 13px; color: var(--text); }
+  .byte-pill span { color: var(--muted); }
+  .byte-pill.crc { border-color: var(--primary); background: var(--primary-bg); }
+  .byte-pill.crc b { color: var(--primary); }
+  .err-msg { color: var(--bad); font-size: 12.5px; font-weight: 600; margin-top: 8px; }
+  .note {
+    font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.65;
+  }
+
+  /* 页脚 */
+  footer {
+    text-align: center; padding: 20px 20px 44px;
+    font-size: 12.5px; color: var(--muted);
+  }
+  footer a { color: var(--primary); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 860px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-form-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .tool-card { padding: 16px; }
+    .grid-form, .grid-form-3, .kpi-grid { grid-template-columns: 1fr; }
+    .brand { display: none; }
+  }
+  @media print {
+    .topbar, .preset-btn, .copy-btn, .presets, footer { display: none !important; }
+    body { background: #fff; color: #111; }
+    .tool-card { box-shadow: none; border-color: #cbd5e1; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back-home" href="../index.html">← 博客</a>
+    <span class="brand">视觉工程师在线工具箱</span>
+    <nav class="nav-links" aria-label="工具导航">
+      <a href="#lens">镜头选型</a>
+      <a href="#modbus">Modbus 换算</a>
+      <a href="#crc">RTU CRC16</a>
+      <a href="#dof">拖影与景深</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换暗色/亮色模式" title="切换主题">🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Vision Engineer Workbench</span>
+    <h1>视觉工程师在线工具箱</h1>
+    <p>纯前端离线可用，打开即算。覆盖相机镜头选型、Modbus 32 位字节序双向换算、RTU CRC16 校验码生成，以及运动拖影与景深估算。</p>
+  </section>
+
+  <!-- ==================== 01 相机镜头选型计算器 ==================== -->
+  <section class="tool-card" id="lens">
+    <div class="tool-head">
+      <div>
+        <h2><span class="tool-num">01</span>工业相机 / 镜头选型计算器</h2>
+        <div class="tool-sub">输入分辨率、像元尺寸、视野与工作距离，自动计算靶面尺寸、焦距推荐、像素当量与公差精度</div>
+      </div>
+    </div>
+
+    <div class="presets" id="camPresets" aria-label="常用工业相机预设">
+      <button type="button" class="preset-btn active" data-w="2448" data-h="2048" data-px="3.45">海康 5MP (2448×2048 · 3.45μm)</button>
+      <button type="button" class="preset-btn" data-w="4096" data-h="3000" data-px="3.45">海康 12MP (4096×3000 · 3.45μm)</button>
+      <button type="button" class="preset-btn" data-w="5472" data-h="3648" data-px="2.4">20MP 1&quot; (5472×3648 · 2.4μm)</button>
+      <button type="button" class="preset-btn" data-w="1280" data-h="1024" data-px="4.8">1.3MP (1280×1024 · 4.8μm)</button>
+      <button type="button" class="preset-btn" data-w="4096" data-h="1" data-px="7.0">线阵 4K (4096 · 7.0μm)</button>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="grid-form">
+          <div class="field">
+            <label for="camW">水平分辨率 <span class="unit">(px)</span></label>
+            <input type="number" id="camW" value="2448" min="1" step="1">
+          </div>
+          <div class="field">
+            <label for="camH">垂直分辨率 <span class="unit">(px)</span></label>
+            <input type="number" id="camH" value="2048" min="1" step="1">
+          </div>
+          <div class="field">
+            <label for="pixelUm">像元尺寸 <span class="unit">(μm)</span></label>
+            <input type="number" id="pixelUm" value="3.45" min="0.1" step="0.05">
+          </div>
+          <div class="field">
+            <label for="workDist">工作距离 WD <span class="unit">(mm)</span></label>
+            <input type="number" id="workDist" value="200" min="1" step="5">
+          </div>
+          <div class="field">
+            <label for="fovW">目标视野宽 FOV_W <span class="unit">(mm)</span></label>
+            <input type="number" id="fovW" value="44.5" min="0.1" step="0.5">
+          </div>
+          <div class="field">
+            <label for="fovH">目标视野高 FOV_H <span class="unit">(mm)</span></label>
+            <input type="number" id="fovH" value="37.2" min="0.1" step="0.5">
+          </div>
+          <div class="field">
+            <label for="tolMm">检测公差 <span class="unit">(±mm)</span></label>
+            <input type="number" id="tolMm" value="0.02" min="0.001" step="0.005">
+          </div>
+          <div class="field">
+            <label for="lensSelect">标准焦距对比 <span class="unit">(mm)</span></label>
+            <select id="lensSelect">
+              <option value="auto">自动匹配不裁切档位</option>
+              <option value="6">6 mm</option>
+              <option value="8">8 mm</option>
+              <option value="12">12 mm</option>
+              <option value="16">16 mm</option>
+              <option value="25">25 mm</option>
+              <option value="35">35 mm</option>
+              <option value="50">50 mm</option>
+              <option value="75">75 mm</option>
+            </select>
+          </div>
+        </div>
+        <div class="diagram-box" id="lensDiagram" aria-label="相机成像光路示意图"></div>
+      </div>
+
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="k-label">靶面尺寸 (W × H)</div>
+            <div class="k-val" id="outSensor">-</div>
+            <div class="k-sub" id="outSensorDiag">-</div>
+          </div>
+          <div class="kpi highlight">
+            <div class="k-label">理论焦距 / 推荐标准定焦</div>
+            <div class="k-val" id="outFocal">-</div>
+            <div class="k-sub" id="outFocalSub">-</div>
+          </div>
+          <div class="kpi highlight">
+            <div class="k-label">选定镜头像素当量</div>
+            <div class="k-val" id="outPixSize">-</div>
+            <div class="k-sub" id="outPixUm">-</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">选定镜头实际视野</div>
+            <div class="k-val" id="outActualFov">-</div>
+            <div class="k-sub" id="outMag">-</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">目标视野像素当量</div>
+            <div class="k-val" id="outTargetPix">-</div>
+            <div class="k-sub">按输入 FOV 直接计算</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">公差覆盖像素 (±tol)</div>
+            <div class="k-val" id="outTolPx">-</div>
+            <div class="k-sub">建议 ≥3 px（测量优选 ≥5 px）</div>
+          </div>
+        </div>
+        <div id="tolBadge"></div>
+        <p class="note">公式：靶面宽 = 水平像素 × 像元尺寸；理论焦距 f = 靶面尺寸 × WD ÷ 视野（按宽、高两者取小值防止裁切）；选定标准焦距后的实际视野 = 靶面尺寸 × WD ÷ 标准焦距。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 02 Modbus 浮点 / 双寄存器双向换算 ==================== -->
+  <section class="tool-card" id="modbus">
+    <div class="tool-head">
+      <div>
+        <h2><span class="tool-num">02</span>Modbus 32 位浮点 / 整数 ↔ 双寄存器换算</h2>
+        <div class="tool-sub">同时输出 ABCD / CDAB / BADC / DCBA 四种常见字节序与字序，现场联调一眼对照</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="sub-panel">
+        <h3>数值 → 双寄存器（写给 PLC）</h3>
+        <div class="grid-form">
+          <div class="field">
+            <label for="mbType">数据类型</label>
+            <select id="mbType">
+              <option value="f32">Float32（单精度浮点）</option>
+              <option value="i32">Int32（有符号 32 位整数）</option>
+              <option value="u32">UInt32（无符号 32 位整数）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mbVal">输入数值</label>
+            <input type="text" id="mbVal" value="12.34" placeholder="如 12.34 或 -500">
+          </div>
+        </div>
+        <div id="mbEncErr" class="err-msg" hidden></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>字节序</th><th>Reg0</th><th>Reg1</th><th>4 字节 Hex</th><th></th></tr>
+            </thead>
+            <tbody id="mbEncBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sub-panel">
+        <h3>双寄存器 → 数值（从 PLC 读出）</h3>
+        <div class="grid-form">
+          <div class="field">
+            <label for="mbReg0">寄存器 0 <span class="unit">(Dec 或 0xHex)</span></label>
+            <input type="text" id="mbReg0" value="0x4145" placeholder="如 16709 或 0x4145">
+          </div>
+          <div class="field">
+            <label for="mbReg1">寄存器 1 <span class="unit">(Dec 或 0xHex)</span></label>
+            <input type="text" id="mbReg1" value="0x70A4" placeholder="如 28836 或 0x70A4">
+          </div>
+        </div>
+        <div id="mbDecErr" class="err-msg" hidden></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>字节序</th><th>Float32</th><th>Int32</th><th>UInt32</th></tr>
+            </thead>
+            <tbody id="mbDecBody"></tbody>
+          </table>
+        </div>
+        <p class="note">提示：西门子/标准大端多为 <code>ABCD</code>，欧姆龙/台达/部分仪表常见 <code>CDAB</code>（高低字交换），x86 小端常见 <code>DCBA</code>。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03 Modbus RTU CRC16 计算器 ==================== -->
+  <section class="tool-card" id="crc">
+    <div class="tool-head">
+      <div>
+        <h2><span class="tool-num">03</span>Modbus RTU CRC16 校验码与报文拆解</h2>
+        <div class="tool-sub">标准 Modbus 多项式 0xA001（初始值 0xFFFF），输出低字节在前的完整 RTU 发送帧</div>
+      </div>
+    </div>
+
+    <div class="presets" id="crcPresets" aria-label="常用 RTU 报文预设">
+      <button type="button" class="preset-btn active" data-hex="01 03 00 00 00 02">读保持寄存器 (03)</button>
+      <button type="button" class="preset-btn" data-hex="01 06 00 01 00 64">写单寄存器 (06)</button>
+      <button type="button" class="preset-btn" data-hex="01 10 00 00 00 02 04 41 45 70 A4">写多寄存器 (10)</button>
+      <button type="button" class="preset-btn" data-hex="01 01 00 00 00 08">读线圈 (01)</button>
+    </div>
+
+    <div class="field">
+      <label for="crcInput">输入十六进制报文 <span class="unit">(不含 CRC，支持空格 / 逗号 / 0x 前缀)</span></label>
+      <textarea id="crcInput" spellcheck="false">01 03 00 00 00 02</textarea>
+    </div>
+    <div id="crcErr" class="err-msg" hidden></div>
+
+    <div class="kpi-grid" style="margin-top:12px">
+      <div class="kpi highlight">
+        <div class="k-label">CRC16（RTU 传输顺序：低字节在前）</div>
+        <div class="k-val" id="crcLowHigh">-</div>
+        <div class="k-sub">直接追加到报文末尾发送</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">CRC16 数值（高字节在前）</div>
+        <div class="k-val" id="crcHighLow">-</div>
+        <div class="k-sub">校验计算得到的 uint16 值</div>
+      </div>
+    </div>
+
+    <div class="frame-out">
+      <div>
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:2px">完整 RTU 发送帧</div>
+        <code id="crcFullFrame">-</code>
+      </div>
+      <button type="button" class="copy-btn" id="crcCopyBtn">复制完整帧</button>
+    </div>
+
+    <div class="byte-pills" id="crcBreakdown" aria-label="报文结构拆解"></div>
+  </section>
+
+  <!-- ==================== 04 运动拖影与景深估算 ==================== -->
+  <section class="tool-card" id="dof">
+    <div class="tool-head">
+      <div>
+        <h2><span class="tool-num">04</span>运动拖影（最大曝光）与景深快速估算</h2>
+        <div class="tool-sub">评估动态拍图是否需要短曝光频闪，以及不同光圈下允许的工件高度差</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="sub-panel">
+        <h3>运动拖影 / 最大曝光时间</h3>
+        <div class="grid-form-3">
+          <div class="field">
+            <label for="mbSpeed">产线速度 <span class="unit">(mm/s)</span></label>
+            <input type="number" id="mbSpeed" value="500" min="0.1" step="10">
+            <div class="field-hint" id="mbSpeedMpm">≈ 30.0 m/min</div>
+          </div>
+          <div class="field">
+            <label for="mbPix">像素当量 <span class="unit">(mm/px)</span></label>
+            <input type="number" id="mbPix" value="0.02" min="0.0001" step="0.002">
+          </div>
+          <div class="field">
+            <label for="mbBlur">允许拖影 <span class="unit">(px)</span></label>
+            <input type="number" id="mbBlur" value="0.5" min="0.1" step="0.1">
+          </div>
+        </div>
+        <div class="kpi-grid" style="margin-top:14px">
+          <div class="kpi highlight">
+            <div class="k-label">建议最大曝光时间</div>
+            <div class="k-val" id="outMaxExp">-</div>
+            <div class="k-sub" id="outMaxExpMs">-</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">对应工件移动距离</div>
+            <div class="k-val" id="outBlurDist">-</div>
+            <div class="k-sub">曝光期间允许的位移上限</div>
+          </div>
+        </div>
+        <div id="expBadge"></div>
+      </div>
+
+      <div class="sub-panel">
+        <h3>景深（DOF）近似估算</h3>
+        <div class="grid-form">
+          <div class="field">
+            <label for="dofF">镜头焦距 f <span class="unit">(mm)</span></label>
+            <input type="number" id="dofF" value="35" min="1" step="1">
+          </div>
+          <div class="field">
+            <label for="dofWd">工作距离 WD <span class="unit">(mm)</span></label>
+            <input type="number" id="dofWd" value="200" min="2" step="5">
+          </div>
+          <div class="field">
+            <label for="dofAp">光圈 F 值</label>
+            <select id="dofAp">
+              <option value="1.4">F/1.4</option>
+              <option value="2">F/2.0</option>
+              <option value="2.8">F/2.8</option>
+              <option value="4">F/4.0</option>
+              <option value="5.6">F/5.6</option>
+              <option value="8" selected>F/8</option>
+              <option value="11">F/11</option>
+              <option value="16">F/16</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dofCoc">弥散圆 CoC <span class="unit">(μm)</span></label>
+            <input type="number" id="dofCoc" value="6.9" min="0.5" step="0.5">
+            <div class="field-hint">经验值 ≈ 2 × 像元尺寸</div>
+          </div>
+        </div>
+        <div class="kpi-grid" style="margin-top:14px">
+          <div class="kpi highlight">
+            <div class="k-label">估算总景深 DOF</div>
+            <div class="k-val" id="outDof">-</div>
+            <div class="k-sub">前景深与后景深合计</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">光学倍率 m</div>
+            <div class="k-val" id="outDofMag">-</div>
+            <div class="k-sub">m ≈ f / (WD − f)</div>
+          </div>
+        </div>
+        <p class="note">注：薄透镜近似公式 DOF ≈ 2 × F × CoC × (1 + m) / m²，仅用于前期选型粗估，精确数值请以具体镜头厂商规格表为准（收小光圈可增大景深，但过小会引入衍射模糊与进光不足）。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="../index.html">← 返回程龙个人博客</a> &nbsp;|&nbsp; 纯前端本地计算，不上传任何参数
+</footer>
+
+<script>
+(function() {
+  const $ = id => document.getElementById(id);
+
+  // ---- 主题切换（与主站共用 localStorage.theme） ----
+  const themeBtn = $('themeToggle');
+  function syncThemeIcon() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeBtn.textContent = dark ? '☀️' : '🌙';
+  }
+  syncThemeIcon();
+  themeBtn.addEventListener('click', () => {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (dark) {
+      document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem('theme', 'light'); } catch (e) {}
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      try { localStorage.setItem('theme', 'dark'); } catch (e) {}
+    }
+    syncThemeIcon();
+  });
+
+  // ---- 通用复制 ----
+  function copyText(text, btn, defaultLabel) {
+    const done = () => {
+      if (!btn) return;
+      btn.textContent = '已复制!';
+      setTimeout(() => { btn.textContent = defaultLabel; }, 1400);
+    };
+    const fail = () => {
+      if (!btn) return;
+      btn.textContent = '复制失败';
+      setTimeout(() => { btn.textContent = defaultLabel; }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) done(); else fail();
+      } catch (e) { fail(); }
+    }
+  }
+
+  // ==================== 01 相机镜头选型 ====================
+  const STD_LENSES = [6, 8, 12, 16, 25, 35, 50, 75];
+  function calcLens() {
+    const w = Math.max(1, parseFloat($('camW').value) || 2448);
+    const h = Math.max(1, parseFloat($('camH').value) || 2048);
+    const pxUm = Math.max(0.1, parseFloat($('pixelUm').value) || 3.45);
+    const wd = Math.max(1, parseFloat($('workDist').value) || 200);
+    const fovW = Math.max(0.1, parseFloat($('fovW').value) || 44.5);
+    const fovH = Math.max(0.1, parseFloat($('fovH').value) || 37.2);
+    const tol = Math.max(0.0001, parseFloat($('tolMm').value) || 0.02);
+    const sel = $('lensSelect').value;
+
+    const sensorW = w * pxUm / 1000;
+    const sensorH = h * pxUm / 1000;
+    const diag = Math.hypot(sensorW, sensorH);
+    const isLine = h <= 4;
+
+    const fW = sensorW * wd / fovW;
+    const fH = isLine ? Infinity : (sensorH * wd / fovH);
+    const fTheory = Math.min(fW, fH);
+
+    // 向下取不裁切目标视野的标准焦距
+    let fAuto = STD_LENSES[0];
+    for (const f of STD_LENSES) {
+      if (f <= fTheory + 0.01) fAuto = f;
+    }
+    const fUsed = sel === 'auto' ? fAuto : Number(sel);
+
+    const actualFovW = sensorW * wd / fUsed;
+    const actualFovH = isLine ? 0 : (sensorH * wd / fUsed);
+    const pixActual = actualFovW / w;
+    const pixTarget = Math.max(fovW / w, isLine ? 0 : (fovH / h));
+    const mag = sensorW / actualFovW;
+    const tolPx = tol / pixActual;
+
+    const approxInch = diag <= 6.4 ? '≈ 1/3"' : diag <= 8.5 ? '≈ 1/2"' : diag <= 11.4 ? '≈ 2/3"' : diag <= 16.5 ? '≈ 1"' : diag <= 22.5 ? '≈ 4/3"' : '≥ 大靶面';
+    $('outSensor').textContent = isLine ? (sensorW.toFixed(2) + ' mm (线阵)') : (sensorW.toFixed(2) + ' × ' + sensorH.toFixed(2) + ' mm');
+    $('outSensorDiag').textContent = isLine ? ('单行 ' + w + ' px') : ('对角线 ' + diag.toFixed(2) + ' mm (' + approxInch + ')');
+
+    $('outFocal').textContent = fTheory.toFixed(1) + ' mm → 选 ' + fUsed + ' mm';
+    const nextLens = STD_LENSES.find(f => f > fAuto);
+    $('outFocalSub').textContent = (sel === 'auto' && nextLens)
+      ? ('若选 ' + nextLens + ' mm 视野会略小（按需调远 WD）')
+      : (sel === 'auto' ? '已匹配标准定焦档位' : '当前为手动指定焦距对比');
+
+    $('outPixSize').textContent = pixActual.toFixed(5) + ' mm/px';
+    $('outPixUm').textContent = (pixActual * 1000).toFixed(2) + ' μm/px';
+
+    $('outActualFov').textContent = isLine ? (actualFovW.toFixed(1) + ' mm (幅宽)') : (actualFovW.toFixed(1) + ' × ' + actualFovH.toFixed(1) + ' mm');
+    $('outMag').textContent = '光学倍率 m ≈ ' + mag.toFixed(4);
+    $('outTargetPix').textContent = pixTarget.toFixed(5) + ' mm/px';
+    $('outTolPx').textContent = tolPx.toFixed(2) + ' px';
+
+    const badge = $('tolBadge');
+    if (tolPx >= 5) {
+      badge.innerHTML = '<span class="badge ok">✅ 精度充裕：单公差占 ' + tolPx.toFixed(1) + ' px（≥5 px，适合稳定尺寸测量）</span>';
+    } else if (tolPx >= 3) {
+      badge.innerHTML = '<span class="badge warn">⚠️ 精度可用：单公差占 ' + tolPx.toFixed(1) + ' px（建议结合亚像素边缘拟合 + 稳定打光）</span>';
+    } else {
+      badge.innerHTML = '<span class="badge bad">❗ 精度偏紧：单公差仅占 ' + tolPx.toFixed(1) + ' px（建议提升相机分辨率、缩小视野或分工位）</span>';
+    }
+
+    // 动态光路 SVG
+    const fovTxt = isLine ? (actualFovW.toFixed(1) + ' mm') : (actualFovW.toFixed(1) + '×' + actualFovH.toFixed(1) + ' mm');
+    $('lensDiagram').innerHTML =
+      '<svg viewBox="0 0 480 140" role="img" aria-label="光路示意图">' +
+        '<rect x="34" y="42" width="14" height="56" rx="3" fill="var(--primary)" opacity=".88"/>' +
+        '<text x="41" y="34" text-anchor="middle" font-size="11" fill="var(--text-2)">靶面</text>' +
+        '<text x="41" y="114" text-anchor="middle" font-size="10" fill="var(--muted)">' + sensorW.toFixed(1) + ' mm</text>' +
+        '<ellipse cx="145" cy="70" rx="9" ry="30" fill="var(--primary-light)" stroke="var(--primary)" stroke-width="2"/>' +
+        '<text x="145" y="30" text-anchor="middle" font-size="11" fill="var(--text-2)">镜头 ' + fUsed + 'mm</text>' +
+        '<line x1="48" y1="48" x2="145" y2="70" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/>' +
+        '<line x1="48" y1="92" x2="145" y2="70" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/>' +
+        '<line x1="145" y1="70" x2="412" y2="20" stroke="var(--primary)" stroke-width="1.4" opacity=".85"/>' +
+        '<line x1="145" y1="70" x2="412" y2="120" stroke="var(--primary)" stroke-width="1.4" opacity=".85"/>' +
+        '<line x1="154" y1="70" x2="412" y2="70" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>' +
+        '<text x="283" y="64" text-anchor="middle" font-size="11" fill="var(--text-2)">WD = ' + wd + ' mm</text>' +
+        '<line x1="412" y1="20" x2="412" y2="120" stroke="var(--ok)" stroke-width="5" stroke-linecap="round"/>' +
+        '<text x="412" y="13" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ok)">实际视野</text>' +
+        '<text x="412" y="135" text-anchor="middle" font-size="10.5" fill="var(--text-2)">' + fovTxt + '</text>' +
+      '</svg>';
+  }
+
+  document.querySelectorAll('#camPresets .preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#camPresets .preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      $('camW').value = btn.dataset.w;
+      $('camH').value = btn.dataset.h;
+      $('pixelUm').value = btn.dataset.px;
+      calcLens();
+    });
+  });
+  ['camW', 'camH', 'pixelUm', 'workDist', 'fovW', 'fovH', 'tolMm', 'lensSelect'].forEach(id => {
+    $(id).addEventListener('input', calcLens);
+    $(id).addEventListener('change', calcLens);
+  });
+
+  // ==================== 02 Modbus 字节序双向换算 ====================
+  const ORDERS = [
+    { name: 'ABCD', map: [0, 1, 2, 3], desc: '大端' },
+    { name: 'CDAB', map: [2, 3, 0, 1], desc: '字交换' },
+    { name: 'BADC', map: [1, 0, 3, 2], desc: '字节交换' },
+    { name: 'DCBA', map: [3, 2, 1, 0], desc: '小端' }
+  ];
+  const hex2 = b => ('0' + (b & 0xFF).toString(16).toUpperCase()).slice(-2);
+  const hex4 = w => ('000' + (w & 0xFFFF).toString(16).toUpperCase()).slice(-4);
+
+  function encodeValueBytes(valStr, type) {
+    const num = Number(valStr);
+    if (!Number.isFinite(num) || valStr.trim() === '') return null;
+    const buf = new ArrayBuffer(4);
+    const dv = new DataView(buf);
+    if (type === 'f32') dv.setFloat32(0, num, false);
+    else if (type === 'i32') {
+      if (num < -2147483648 || num > 2147483647) return null;
+      dv.setInt32(0, Math.trunc(num), false);
+    } else {
+      if (num < 0 || num > 4294967295) return null;
+      dv.setUint32(0, Math.trunc(num), false);
+    }
+    return [dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3)];
+  }
+
+  function permute(bytesABCD, map) {
+    return map.map(idx => bytesABCD[idx]);
+  }
+
+  function calcModbusEncode() {
+    const type = $('mbType').value;
+    const valStr = $('mbVal').value;
+    const errEl = $('mbEncErr');
+    const tbody = $('mbEncBody');
+    const abcd = encodeValueBytes(valStr, type);
+    if (!abcd) {
+      errEl.hidden = false;
+      errEl.textContent = '请输入合法数值（注意整数类型范围）';
+      tbody.innerHTML = '';
+      return;
+    }
+    errEl.hidden = true;
+    tbody.innerHTML = ORDERS.map(o => {
+      const b = permute(abcd, o.map);
+      const r0 = (b[0] << 8) | b[1];
+      const r1 = (b[2] << 8) | b[3];
+      const hexStr = b.map(hex2).join(' ');
+      return '<tr>' +
+        '<td><strong>' + o.name + '</strong> <span style="color:var(--muted);font-size:11px">' + o.desc + '</span></td>' +
+        '<td class="mono">' + r0 + '<br><span style="color:var(--muted);font-size:11px">0x' + hex4(r0) + '</span></td>' +
+        '<td class="mono">' + r1 + '<br><span style="color:var(--muted);font-size:11px">0x' + hex4(r1) + '</span></td>' +
+        '<td class="mono">' + hexStr + '</td>' +
+        '<td><button type="button" class="copy-btn" data-copy="' + hexStr + '">复制</button></td>' +
+      '</tr>';
+    }).join('');
+    tbody.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => copyText(btn.dataset.copy, btn, '复制'));
+    });
+  }
+
+  function parseReg(str) {
+    const s = String(str || '').trim();
+    if (!s) return null;
+    let v;
+    if (/^0x[0-9a-f]+$/i.test(s)) v = parseInt(s.slice(2), 16);
+    else if (/^[0-9a-f]+h$/i.test(s)) v = parseInt(s.slice(0, -1), 16);
+    else if (/^\d+$/.test(s)) v = parseInt(s, 10);
+    else return null;
+    if (!Number.isInteger(v) || v < 0 || v > 65535) return null;
+    return v;
+  }
+
+  function decodeBytesAll(b) {
+    const buf = new ArrayBuffer(4);
+    const dv = new DataView(buf);
+    b.forEach((v, i) => dv.setUint8(i, v));
+    const f = dv.getFloat32(0, false);
+    const fTxt = Number.isFinite(f) ? (Math.abs(f) >= 1e6 || (Math.abs(f) > 0 && Math.abs(f) < 1e-4) ? f.toExponential(4) : Number(f.toPrecision(7)).toString()) : String(f);
+    return { f32: fTxt, i32: dv.getInt32(0, false), u32: dv.getUint32(0, false) };
+  }
+
+  function calcModbusDecode() {
+    const r0 = parseReg($('mbReg0').value);
+    const r1 = parseReg($('mbReg1').value);
+    const errEl = $('mbDecErr');
+    const tbody = $('mbDecBody');
+    if (r0 === null || r1 === null) {
+      errEl.hidden = false;
+      errEl.textContent = '请输入 0~65535 范围内的十进制或十六进制（如 0x4145）寄存器值';
+      tbody.innerHTML = '';
+      return;
+    }
+    errEl.hidden = true;
+    const raw = [(r0 >> 8) & 0xFF, r0 & 0xFF, (r1 >> 8) & 0xFF, r1 & 0xFF];
+    tbody.innerHTML = ORDERS.map(o => {
+      // map 是 ABCD -> 该字节序的排列，这些映射均为自逆置换，直接应用即还原回 ABCD
+      const abcd = permute(raw, o.map);
+      const d = decodeBytesAll(abcd);
+      return '<tr>' +
+        '<td><strong>' + o.name + '</strong></td>' +
+        '<td class="mono">' + d.f32 + '</td>' +
+        '<td class="mono">' + d.i32 + '</td>' +
+        '<td class="mono">' + d.u32 + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  ['mbType', 'mbVal'].forEach(id => {
+    $(id).addEventListener('input', calcModbusEncode);
+    $(id).addEventListener('change', calcModbusEncode);
+  });
+  ['mbReg0', 'mbReg1'].forEach(id => $(id).addEventListener('input', calcModbusDecode));
+
+  // ==================== 03 Modbus RTU CRC16 ====================
+  const FC_MAP = {
+    0x01: '读线圈', 0x02: '读离散输入', 0x03: '读保持寄存器', 0x04: '读输入寄存器',
+    0x05: '写单线圈', 0x06: '写单寄存器', 0x0F: '写多线圈', 0x10: '写多寄存器'
+  };
+
+  function parseHexBytes(text) {
+    const cleaned = String(text || '')
+      .replace(/0x/gi, '')
+      .replace(/[,;\s]+/g, ' ')
+      .trim();
+    if (!cleaned) return [];
+    const parts = cleaned.split(' ');
+    const bytes = [];
+    for (const p of parts) {
+      if (/^[0-9a-f]{1,2}$/i.test(p)) {
+        bytes.push(parseInt(p, 16));
+      } else if (/^[0-9a-f]+$/i.test(p) && p.length % 2 === 0) {
+        for (let i = 0; i < p.length; i += 2) bytes.push(parseInt(p.slice(i, i + 2), 16));
+      } else {
+        return null;
+      }
+    }
+    return bytes;
+  }
+
+  function crc16Modbus(bytes) {
+    let crc = 0xFFFF;
+    for (let i = 0; i < bytes.length; i++) {
+      crc ^= (bytes[i] & 0xFF);
+      for (let j = 0; j < 8; j++) {
+        if (crc & 0x0001) crc = (crc >>> 1) ^ 0xA001;
+        else crc = crc >>> 1;
+      }
+    }
+    return crc & 0xFFFF;
+  }
+
+  let currentFullFrame = '';
+  function calcCrc() {
+    const bytes = parseHexBytes($('crcInput').value);
+    const errEl = $('crcErr');
+    if (bytes === null || bytes.length === 0) {
+      errEl.hidden = false;
+      errEl.textContent = '请输入合法的十六进制字节序列（如 01 03 00 00 00 02）';
+      $('crcLowHigh').textContent = '-';
+      $('crcHighLow').textContent = '-';
+      $('crcFullFrame').textContent = '-';
+      $('crcBreakdown').innerHTML = '';
+      currentFullFrame = '';
+      return;
+    }
+    errEl.hidden = true;
+    const crc = crc16Modbus(bytes);
+    const lo = crc & 0xFF;
+    const hi = (crc >> 8) & 0xFF;
+    $('crcLowHigh').textContent = hex2(lo) + ' ' + hex2(hi);
+    $('crcHighLow').textContent = '0x' + hex4(crc);
+    currentFullFrame = [...bytes, lo, hi].map(hex2).join(' ');
+    $('crcFullFrame').textContent = currentFullFrame;
+
+    const pills = [];
+    if (bytes.length >= 1) pills.push('<div class="byte-pill"><b>' + hex2(bytes[0]) + '</b><span>从站地址 (' + bytes[0] + ')</span></div>');
+    if (bytes.length >= 2) {
+      const fc = bytes[1];
+      const fcName = FC_MAP[fc] || (fc >= 0x80 ? '异常响应' : '功能码');
+      pills.push('<div class="byte-pill"><b>' + hex2(fc) + '</b><span>' + fcName + '</span></div>');
+    }
+    if (bytes.length > 2) {
+      pills.push('<div class="byte-pill"><b>' + bytes.slice(2).map(hex2).join(' ') + '</b><span>数据区 (' + (bytes.length - 2) + ' 字节)</span></div>');
+    }
+    pills.push('<div class="byte-pill crc"><b>' + hex2(lo) + ' ' + hex2(hi) + '</b><span>CRC16 (低→高)</span></div>');
+    $('crcBreakdown').innerHTML = pills.join('');
+  }
+
+  document.querySelectorAll('#crcPresets .preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#crcPresets .preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      $('crcInput').value = btn.dataset.hex;
+      calcCrc();
+    });
+  });
+  $('crcInput').addEventListener('input', calcCrc);
+  $('crcCopyBtn').addEventListener('click', () => {
+    if (currentFullFrame) copyText(currentFullFrame, $('crcCopyBtn'), '复制完整帧');
+  });
+
+  // ==================== 04 运动拖影与景深 ====================
+  function calcDofBlur() {
+    const speed = Math.max(0.01, parseFloat($('mbSpeed').value) || 500);
+    const pix = Math.max(0.0001, parseFloat($('mbPix').value) || 0.02);
+    const blurPx = Math.max(0.05, parseFloat($('mbBlur').value) || 0.5);
+    $('mbSpeedMpm').textContent = '≈ ' + (speed * 60 / 1000).toFixed(1) + ' m/min';
+
+    const distMm = blurPx * pix;
+    const maxExpUs = (distMm / speed) * 1e6;
+    $('outMaxExp').textContent = maxExpUs >= 1000 ? (maxExpUs / 1000).toFixed(2) + ' ms' : Math.round(maxExpUs) + ' μs';
+    $('outMaxExpMs').textContent = Math.round(maxExpUs) + ' μs';
+    $('outBlurDist').textContent = (distMm * 1000).toFixed(2) + ' μm';
+
+    const eb = $('expBadge');
+    if (maxExpUs < 50) {
+      eb.innerHTML = '<span class="badge bad">⚡ 超短曝光（&lt;50 μs）：必须上高亮频闪光源或降低运动速度</span>';
+    } else if (maxExpUs < 500) {
+      eb.innerHTML = '<span class="badge warn">💡 短曝光（50~500 μs）：建议搭配高亮频闪 LED 光源与硬触发</span>';
+    } else {
+      eb.innerHTML = '<span class="badge ok">✅ 常规曝光范围：多数工业光源可稳定覆盖</span>';
+    }
+
+    const f = Math.max(1, parseFloat($('dofF').value) || 35);
+    const wd = Math.max(f + 1, parseFloat($('dofWd').value) || 200);
+    const F = parseFloat($('dofAp').value) || 8;
+    const cocMm = Math.max(0.0001, (parseFloat($('dofCoc').value) || 6.9) / 1000);
+    const m = f / (wd - f);
+    const dof = 2 * F * cocMm * (1 + m) / (m * m);
+    $('outDof').textContent = dof >= 10 ? dof.toFixed(1) + ' mm' : dof.toFixed(2) + ' mm';
+    $('outDofMag').textContent = m.toFixed(4);
+  }
+  ['mbSpeed', 'mbPix', 'mbBlur', 'dofF', 'dofWd', 'dofAp', 'dofCoc'].forEach(id => {
+    $(id).addEventListener('input', calcDofBlur);
+    $(id).addEventListener('change', calcDofBlur);
+  });
+
+  // 初始化
+  calcLens();
+  calcModbusEncode();
+  calcModbusDecode();
+  calcCrc();
+  calcDofBlur();
+})();
+</script>
+</body>
+</html>
