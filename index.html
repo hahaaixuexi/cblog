@@ -1239,10 +1239,10 @@
       具备汽车内饰件、半导体 IC、锂电极片与精密金属件等多场景整线交付经验。
     </div>
     <div class="hero-highlights" aria-label="核心交付指标">
-      <div class="hero-highlight"><div class="hh-val">5+ 落地项目</div><div class="hh-lbl">定位 · 缺陷 · 测量</div></div>
-      <div class="hero-highlight"><div class="hh-val">±0.02 mm</div><div class="hh-lbl">亚像素尺寸精度</div></div>
-      <div class="hero-highlight"><div class="hh-val">120 件/分</div><div class="hh-lbl">高速在线检测节拍</div></div>
-      <div class="hero-highlight"><div class="hh-val">全链路交付</div><div class="hh-lbl">光学 · 算法 · 上位机 · PLC</div></div>
+      <div class="hero-highlight"><div class="hh-val">5 套落地项目</div><div class="hh-lbl">定位 · 缺陷 · 测量</div></div>
+      <div class="hero-highlight"><div class="hh-val">±0.15 mm</div><div class="hh-lbl">大视野视觉引导定位</div></div>
+      <div class="hero-highlight"><div class="hh-val">120 件/分</div><div class="hh-lbl">多视角在线检测节拍</div></div>
+      <div class="hero-highlight"><div class="hh-val">2~3 天</div><div class="hh-lbl">快交付工位现场调试</div></div>
     </div>
     <div class="contact-row">
       <a class="contact-item contact-primary" href="guides/vision-tools.html" target="_blank" rel="noopener">📐 在线视觉工具箱</a>
@@ -1273,11 +1273,9 @@
         <div class="tl-school">武汉万安智能技术有限公司</div>
         <div class="tl-major">机器视觉应用工程师</div>
         <ul class="tl-work-list">
-          <li><b>交付成果：</b>独立或主力交付 <b>5+ 套</b>工业视觉系统，覆盖视觉引导贴合、缺陷全检、线阵在线检测与多视角尺寸测量，最高稳定节拍 <b>120 件/分钟</b>、定位误差 <b>0.04 mm</b>、测量公差 <b>±0.02 mm</b>。</li>
-          <li><b>光学方案与调试：</b>负责工业相机（面阵/线阵）、镜头及光源选型，运用低角度条形光、正交偏振与短曝光频闪解决金属/皮纹反光与运动拖影问题。</li>
-          <li><b>算法应用：</b>熟练使用 <b>VisionPro、HALCON、VisionMaster</b> 完成模板匹配、亚像素尺寸测量、RANSAC 拟合、缺陷分类及手眼标定，沉淀快交付标准化模板（单工位调试 2~3 天）。</li>
-          <li><b>上位机开发：</b>基于 <b>C# WinForms / WPF（MVVM）</b> 开发视觉上位机与 SDK 二次封装，实现生产者-消费者多线程解耦、异步存图追溯、配方一键切换及 <code>HObject</code> 内存安全释放。</li>
-          <li><b>设备通讯联调：</b>负责 <b>Modbus TCP / RTU、TCP Socket、RS-485 与硬件 IO</b> 通讯设计，通过「双零启动」/ 流水号防重入握手及断线重连保障 PLC / 机械手长周期稳定运行。</li>
+          <li><b>工作内容：</b>参与汽车内饰、PCB/IC、锂电涂布及精密金属件等行业视觉项目实施，根据项目分工负责视觉定位、缺陷检测及尺寸测量系统的方案搭建、算法开发、上位机开发与现场调试。</li>
+          <li><b>技术平台：</b>熟练运用 <b>VisionPro、HALCON、海康 VisionMaster</b> 实现高精度定位、几何测量与缺陷分类；基于 <b>C# WinForms / WPF（MVVM）</b> 开发多线程视觉上位机，集成相机采图、配方管理与数据追溯。</li>
+          <li><b>交付与现场调试：</b>负责产线现场成像验证、标定与参数调试、<b>Modbus TCP / RTU、TCP/IP Socket</b> 与 PLC / 机械手通讯联调及节拍稳定性测试，跟进异常排查与项目验收，并沉淀 VisionMaster 标准化快交付模板提升复用效率。</li>
         </ul>
       </div>
     </div>
@@ -1295,18 +1293,18 @@
       <div class="pc-date">项目 01 · 视觉引导贴合定位</div>
       <h3>汽车内饰件视觉引导贴合定位系统</h3>
       <div class="pc-kpis">
-        <span class="pc-kpi">定位误差 0.04 mm</span>
-        <span class="pc-kpi">贴合残差 ≤0.2 mm</span>
-        <span class="pc-kpi">节拍 1.64 s（视觉 143 ms）</span>
-        <span class="pc-kpi">FOV 345×289 mm</span>
+        <span class="pc-kpi">定位精度 ±0.15 mm</span>
+        <span class="pc-kpi">整机节拍 ≤2.0 s/件</span>
+        <span class="pc-kpi">FOV 约 384×290 mm</span>
+        <span class="pc-kpi">12MP + 12 mm 定焦</span>
       </div>
-      <div class="pc-diagram" aria-label="系统脱敏架构示意图"><svg viewBox="0 0 640 96" role="img"><rect class="pd-box" x="10" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="80" y="42" text-anchor="middle">12MP 相机</text><text class="pd-sub" x="80" y="62" text-anchor="middle">30° 偏振条光 · 频闪</text><line class="pd-line" x1="150" y1="48" x2="164" y2="48"/><polygon class="pd-arrow" points="163,43.5 170,48 163,52.5"/><rect class="pd-box-accent" x="170" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="240" y="42" text-anchor="middle">VisionPro 精度链</text><text class="pd-accent-txt" x="240" y="62" text-anchor="middle">九点标定 · PMAlign/卡尺</text><line class="pd-line" x1="310" y1="48" x2="324" y2="48"/><polygon class="pd-arrow" points="323,43.5 330,48 323,52.5"/><rect class="pd-box" x="330" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="400" y="42" text-anchor="middle">WinForms 上位机</text><text class="pd-sub" x="400" y="62" text-anchor="middle">旋转中心补偿 · 配方</text><line class="pd-line" x1="470" y1="48" x2="484" y2="48"/><polygon class="pd-arrow" points="483,43.5 490,48 483,52.5"/><rect class="pd-box" x="490" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="560" y="42" text-anchor="middle">设备联动</text><text class="pd-sub" x="560" y="62" text-anchor="middle">TCP 机械手 + Modbus PLC</text></svg></div>
-      <p class="pc-desc">门板中饰板（250×180 mm 黑色 PVC 皮纹件）纠偏贴合：来料偏差 ±20 mm / ±15°；要求定位 ±0.15 mm、贴合残差 ≤0.2 mm、节拍 ≤2.0 s。</p>
+      <div class="pc-diagram" aria-label="系统脱敏架构示意图"><svg viewBox="0 0 640 96" role="img"><rect class="pd-box" x="10" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="80" y="42" text-anchor="middle">12MP 相机</text><text class="pd-sub" x="80" y="62" text-anchor="middle">斜射偏振条光 · 频闪</text><line class="pd-line" x1="150" y1="48" x2="164" y2="48"/><polygon class="pd-arrow" points="163,43.5 170,48 163,52.5"/><rect class="pd-box-accent" x="170" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="240" y="42" text-anchor="middle">VisionPro 精度链</text><text class="pd-accent-txt" x="240" y="62" text-anchor="middle">九点标定 · PMAlign/卡尺</text><line class="pd-line" x1="310" y1="48" x2="324" y2="48"/><polygon class="pd-arrow" points="323,43.5 330,48 323,52.5"/><rect class="pd-box" x="330" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="400" y="42" text-anchor="middle">WinForms 上位机</text><text class="pd-sub" x="400" y="62" text-anchor="middle">旋转中心补偿 · 配方</text><line class="pd-line" x1="470" y1="48" x2="484" y2="48"/><polygon class="pd-arrow" points="483,43.5 490,48 483,52.5"/><rect class="pd-box" x="490" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="560" y="42" text-anchor="middle">设备联动</text><text class="pd-sub" x="560" y="62" text-anchor="middle">TCP 机械手 + Modbus PLC</text></svg></div>
+      <p class="pc-desc">门板中饰板（250×180 mm 黑色 PVC 皮纹件）纠偏贴合：来料偏差 ±20 mm / ±15°；要求定位 ±0.15 mm、节拍 ≤2.0 s。</p>
       <ul class="pc-highlights">
-        <li>海康 12MP 黑白相机 + 12 mm 镜头（FOV 345×289 mm、0.086 mm/px）；两侧 30° 斜射条形光 + 正交偏振 + 300 μs 频闪，找线稳定性由 ±0.2 mm 提升至 ±0.02 mm</li>
-        <li>棋盘格畸变校正 + 九点手眼标定 + PMAlign / Fixture / 双边 25 卡尺拟合；三点拟合机械手旋转中心，C# 脚本完成旋转补偿</li>
-        <li>WinForms 集成标定向导、配方切换与漂移监控；TCP/IP Socket（超时重发）对接机械手，Modbus TCP 对接 PLC，叠料 / 遮挡异常来料 100% 拦截</li>
-        <li>独立主导打光验证、VisionPro 精度链与通讯联调；实测定位误差 0.04 mm、贴合残差 ≤0.2 mm、整机节拍 1.64 s/件（视觉 143 ms，余量 18%）</li>
+        <li>海康 12MP 黑白相机 + 12 mm 定焦镜头（FOV 约 384×290 mm）；两侧斜射条形光 + 正交偏振 + 频闪照明，抑制皮纹反光并提升边缘拟合稳定性</li>
+        <li>棋盘格畸变校正 + 九点手眼标定 + VisionPro（PMAlign / Fixture / 双边多卡尺拟合）；三点拟合机械手旋转中心并在 C# 脚本完成旋转补偿</li>
+        <li>WinForms 集成标定向导、配方切换与漂移监控；TCP/IP Socket（超时重发）对接机械手，Modbus TCP 对接 PLC，拦截叠料与遮挡异常</li>
+        <li>独立主导打光验证、VisionPro 精度链与通讯联调；现场定位精度稳定满足 ±0.15 mm 验收标准，整机节拍稳定 ≤2.0 s/件</li>
       </ul>
       <div class="pc-tags">
         <span>VisionPro</span><span>PMAlign</span><span>手眼标定</span><span>WinForms</span><span>Modbus TCP</span><span>TCP/IP</span>
@@ -1316,18 +1314,18 @@
       <div class="pc-date">项目 02 · 引脚缺陷检测</div>
       <h3>IC 元件引脚缺陷检测系统（SOP-28）</h3>
       <div class="pc-kpis">
-        <span class="pc-kpi">0.0147 mm/px</span>
-        <span class="pc-kpi">单脚距 ~86 px</span>
-        <span class="pc-kpi">节拍 ≤1.0 s/件</span>
-        <span class="pc-kpi">RS-485 7 步握手</span>
+        <span class="pc-kpi">FOV 36×30 mm</span>
+        <span class="pc-kpi">脚距 1.27 mm</span>
+        <span class="pc-kpi">整机节拍 ≤1.0 s/件</span>
+        <span class="pc-kpi">RS-485 Modbus RTU</span>
       </div>
-      <div class="pc-diagram" aria-label="系统脱敏架构示意图"><svg viewBox="0 0 640 96" role="img"><rect class="pd-box" x="10" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="80" y="42" text-anchor="middle">5MP 全局快门</text><text class="pd-sub" x="80" y="62" text-anchor="middle">10~20° 低角条光 · 遮光</text><line class="pd-line" x1="150" y1="48" x2="164" y2="48"/><polygon class="pd-arrow" points="163,43.5 170,48 163,52.5"/><rect class="pd-box-accent" x="170" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="240" y="42" text-anchor="middle">HALCON 算法</text><text class="pd-accent-txt" x="240" y="62" text-anchor="middle">形状匹配 · RANSAC</text><line class="pd-line" x1="310" y1="48" x2="324" y2="48"/><polygon class="pd-arrow" points="323,43.5 330,48 323,52.5"/><rect class="pd-box" x="330" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="400" y="42" text-anchor="middle">WinForms 异步</text><text class="pd-sub" x="400" y="62" text-anchor="middle">Dispose 管理 · SQLite</text><line class="pd-line" x1="470" y1="48" x2="484" y2="48"/><polygon class="pd-arrow" points="483,43.5 490,48 483,52.5"/><rect class="pd-box" x="490" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="560" y="42" text-anchor="middle">PLC 握手</text><text class="pd-sub" x="560" y="62" text-anchor="middle">RS-485 Modbus RTU 7步</text></svg></div>
+      <div class="pc-diagram" aria-label="系统脱敏架构示意图"><svg viewBox="0 0 640 96" role="img"><rect class="pd-box" x="10" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="80" y="42" text-anchor="middle">5MP 全局快门</text><text class="pd-sub" x="80" y="62" text-anchor="middle">低角四向条光 · 遮光罩</text><line class="pd-line" x1="150" y1="48" x2="164" y2="48"/><polygon class="pd-arrow" points="163,43.5 170,48 163,52.5"/><rect class="pd-box-accent" x="170" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="240" y="42" text-anchor="middle">HALCON 算法</text><text class="pd-accent-txt" x="240" y="62" text-anchor="middle">形状匹配 · RANSAC</text><line class="pd-line" x1="310" y1="48" x2="324" y2="48"/><polygon class="pd-arrow" points="323,43.5 330,48 323,52.5"/><rect class="pd-box" x="330" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="400" y="42" text-anchor="middle">WinForms 异步</text><text class="pd-sub" x="400" y="62" text-anchor="middle">Dispose 管理 · SQLite</text><line class="pd-line" x1="470" y1="48" x2="484" y2="48"/><polygon class="pd-arrow" points="483,43.5 490,48 483,52.5"/><rect class="pd-box" x="490" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="560" y="42" text-anchor="middle">PLC 握手</text><text class="pd-sub" x="560" y="62" text-anchor="middle">RS-485 Modbus RTU 握手</text></svg></div>
       <p class="pc-desc">PCB 焊后 SOP-28 IC（两侧各 14 引脚、标准脚距 1.27 mm）外观全检，识别单 / 多脚缺失、明显歪脚及视野覆盖不完整，整机节拍 ≤1.0 s/件。</p>
       <ul class="pc-highlights">
-        <li>500 万黑白全局快门相机 + 25 mm 定焦（FOV 36×30 mm、0.0147 mm/px，单脚距约 86 px）；10°~20° 低角度四方向条形白光 + 遮光罩拉开引脚与绿油对比度</li>
-        <li>标定板完成 X/Y 像素当量与畸变校正；过曝 / 模糊 / 边缘覆盖校验后，形状匹配锁 ROI + 动态阈值连通域提候选，RANSAC 拟合两排中心线按 1.27 mm 判缺脚、法线夹角 &gt;12° 判歪脚</li>
-        <li>WinForms 异步软触发检测，HObject 统一 Dispose 防内存泄漏，SQLite 存图追溯；RS-485 Modbus RTU 7 步握手 + 工件流水号防重入对接 PLC</li>
-        <li>独立主导低角打光、HALCON 算法编写、上位机开发与 RS-485 联调；整机节拍稳定 ≤1.0 s/件</li>
+        <li>500 万黑白全局快门相机 + 25 mm 定焦镜头（FOV 36×30 mm）；针对焊锡反光粘连，改用低角度四方向条形白光 + 遮光罩拉开引脚与绿油对比度</li>
+        <li>基于 HALCON 完成 X/Y 像素当量与畸变校正；先做过曝、模糊与边缘覆盖校验，再用形状匹配锁 ROI、动态阈值与连通域提候选，RANSAC 拟合两排中心线按 1.27 mm 判缺脚、夹角阈值判歪脚</li>
+        <li>WinForms 实现异步软触发、HObject 统一 Dispose 防内存泄漏与 SQLite 存图追溯；经 RS-485 Modbus RTU 握手与流水号防重入完成 PLC 闭环交互</li>
+        <li>独立主导低角打光验证、HALCON 算法编写、上位机开发与 RS-485 联调；整机节拍稳定 ≤1.0 s/件</li>
       </ul>
       <div class="pc-tags">
         <span>HALCON</span><span>WinForms</span><span>SQLite</span><span>Modbus RTU</span><span>RANSAC</span><span>低角度打光</span>
@@ -1337,18 +1335,18 @@
       <div class="pc-date">项目 03 · 在线表面缺陷检测</div>
       <h3>锂电池极片涂布在线表面缺陷检测系统</h3>
       <div class="pc-kpis">
-        <span class="pc-kpi">400 mm 幅宽线阵</span>
-        <span class="pc-kpi">检出率 ≥98%</span>
-        <span class="pc-kpi">误报率 &lt;2%</span>
-        <span class="pc-kpi">5 类缺陷按卷追溯</span>
+        <span class="pc-kpi">400 mm 幅宽 · 8K 线阵</span>
+        <span class="pc-kpi">编码器行触发</span>
+        <span class="pc-kpi">5 类缺陷在线检测</span>
+        <span class="pc-kpi">按卷号追溯报表</span>
       </div>
-      <div class="pc-diagram" aria-label="系统脱敏架构示意图"><svg viewBox="0 0 640 96" role="img"><rect class="pd-box" x="10" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="80" y="42" text-anchor="middle">黑白线阵相机</text><text class="pd-sub" x="80" y="62" text-anchor="middle">低角高亮线光 · 遮光罩</text><line class="pd-line" x1="150" y1="48" x2="164" y2="48"/><polygon class="pd-arrow" points="163,43.5 170,48 163,52.5"/><rect class="pd-box-accent" x="170" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="240" y="42" text-anchor="middle">HALCON 分类</text><text class="pd-accent-txt" x="240" y="62" text-anchor="middle">ROI 裁切 · 多维特征</text><line class="pd-line" x1="310" y1="48" x2="324" y2="48"/><polygon class="pd-arrow" points="323,43.5 330,48 323,52.5"/><rect class="pd-box" x="330" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="400" y="42" text-anchor="middle">多线程架构</text><text class="pd-sub" x="400" y="62" text-anchor="middle">生产者-消费者 · 按卷存图</text><line class="pd-line" x1="470" y1="48" x2="484" y2="48"/><polygon class="pd-arrow" points="483,43.5 490,48 483,52.5"/><rect class="pd-box" x="490" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="560" y="42" text-anchor="middle">在线报警</text><text class="pd-sub" x="560" y="62" text-anchor="middle">Modbus TCP 联锁重连</text></svg></div>
+      <div class="pc-diagram" aria-label="系统脱敏架构示意图"><svg viewBox="0 0 640 96" role="img"><rect class="pd-box" x="10" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="80" y="42" text-anchor="middle">8K 黑白线阵</text><text class="pd-sub" x="80" y="62" text-anchor="middle">编码器行触发 · 低角线光</text><line class="pd-line" x1="150" y1="48" x2="164" y2="48"/><polygon class="pd-arrow" points="163,43.5 170,48 163,52.5"/><rect class="pd-box-accent" x="170" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="240" y="42" text-anchor="middle">HALCON 分类</text><text class="pd-accent-txt" x="240" y="62" text-anchor="middle">ROI 裁切 · 多维特征</text><line class="pd-line" x1="310" y1="48" x2="324" y2="48"/><polygon class="pd-arrow" points="323,43.5 330,48 323,52.5"/><rect class="pd-box" x="330" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="400" y="42" text-anchor="middle">多线程架构</text><text class="pd-sub" x="400" y="62" text-anchor="middle">生产者-消费者 · 按卷存图</text><line class="pd-line" x1="470" y1="48" x2="484" y2="48"/><polygon class="pd-arrow" points="483,43.5 490,48 483,52.5"/><rect class="pd-box" x="490" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="560" y="42" text-anchor="middle">在线报警</text><text class="pd-sub" x="560" y="62" text-anchor="middle">Modbus TCP 联锁重连</text></svg></div>
       <p class="pc-desc">面向 400 mm 幅宽连续涂布极片，在线检出针孔、划痕、漏涂 / 露箔、污渍与边缘破损 5 类缺陷，支持按卷号追溯缺陷类型与位置。</p>
       <ul class="pc-highlights">
-        <li>黑白线阵相机 + 低角度高亮 LED 线形光源 + 遮光罩，避开金属箔材镜面反光并增强缺陷对比度，低曝光低增益保证涂层灰度稳定</li>
-        <li>横向 / 纵向像素当量标定，基准边缘定位裁切 ROI + 亮度归一化与滤波降噪；5 类缺陷分别做阈值分割、形态学处理、连通域分析与多维特征（面积、长宽比、圆度、灰度差）分类，可疑区标记「待复判」并留存原图</li>
-        <li>WinForms 生产者-消费者多线程解耦采集、HALCON 检测、UI 抽帧显示、异步存图与通讯；Modbus TCP 保持寄存器 + 数据序号校验完成 PLC 缺陷报警握手、异常联锁与断线自动重连</li>
-        <li>负责 WinForms 采集与通讯模块、HALCON 缺陷分类参数调试及现场联调；检出率 ≥98%、误报率 &lt;2%，支持按卷导出报表</li>
+        <li>单台 8K 黑白线阵相机配大靶面线扫镜头与编码器行触发，结合低角度高亮 LED 线形光与遮光罩避开金属箔反光，固定低增益稳定涂层灰度</li>
+        <li>完成横/纵向像素当量标定，极片基准边缘裁切 ROI 及亮度归一化降噪；基于 HALCON 针对 5 类缺陷分别采用独立阈值分割、形态学、连通域与多维特征（面积、长宽比、圆度、灰度差）分类，可疑边界标记「待复判」留存原图</li>
+        <li>WinForms 采用生产者-消费者多线程架构解耦采图、检测、抽帧显示、异步存图与通讯；通过 Modbus TCP 保持寄存器读写及序号校验，实现 PLC 报警握手、异常联锁与断线重连</li>
+        <li>负责 WinForms 上位机采集与通讯模块开发、HALCON 缺陷分类参数调试及现场联调；配合团队实现 5 类典型缺陷在线稳定检出与低误报运行，支持按卷号导出追溯报表</li>
       </ul>
       <div class="pc-tags">
         <span>线阵相机</span><span>HALCON</span><span>WinForms</span><span>Modbus TCP</span><span>多线程</span><span>缺陷分类</span>
@@ -1358,18 +1356,18 @@
       <div class="pc-date">项目 04 · 多视角尺寸测量</div>
       <h3>精密零件多视角在线尺寸测量系统</h3>
       <div class="pc-kpis">
-        <span class="pc-kpi">公差 ±0.02 mm</span>
+        <span class="pc-kpi">4 台 5MP 多视角</span>
         <span class="pc-kpi">120 件/分钟</span>
         <span class="pc-kpi">11 项几何尺寸</span>
-        <span class="pc-kpi">WPF MVVM + 双零启动</span>
+        <span class="pc-kpi">WPF MVVM + 状态校验</span>
       </div>
-      <div class="pc-diagram" aria-label="系统脱敏架构示意图"><svg viewBox="0 0 640 96" role="img"><rect class="pd-box" x="10" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="80" y="42" text-anchor="middle">多视角 5MP</text><text class="pd-sub" x="80" y="62" text-anchor="middle">625 nm 红光 · 偏振片</text><line class="pd-line" x1="150" y1="48" x2="164" y2="48"/><polygon class="pd-arrow" points="163,43.5 170,48 163,52.5"/><rect class="pd-box-accent" x="170" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="240" y="42" text-anchor="middle">亚像素测量</text><text class="pd-accent-txt" x="240" y="62" text-anchor="middle">HALCON 直线/圆拟合</text><line class="pd-line" x1="310" y1="48" x2="324" y2="48"/><polygon class="pd-arrow" points="323,43.5 330,48 323,52.5"/><rect class="pd-box" x="330" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="400" y="42" text-anchor="middle">WPF (MVVM)</text><text class="pd-sub" x="400" y="62" text-anchor="middle">PartID 队列 · 11 项尺寸</text><line class="pd-line" x1="470" y1="48" x2="484" y2="48"/><polygon class="pd-arrow" points="483,43.5 490,48 483,52.5"/><rect class="pd-box" x="490" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="560" y="42" text-anchor="middle">双零握手</text><text class="pd-sub" x="560" y="62" text-anchor="middle">Modbus TCP 防数据覆盖</text></svg></div>
-      <p class="pc-desc">精密金属阶梯连接件（24×18×6.5 mm）顶视 / 侧视 / 端面工位在线测量总长、总宽、台阶高度、孔径、两孔中心距、槽宽等 11 项几何尺寸，公差 ±0.02 mm。</p>
+      <div class="pc-diagram" aria-label="系统脱敏架构示意图"><svg viewBox="0 0 640 96" role="img"><rect class="pd-box" x="10" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="80" y="42" text-anchor="middle">4 台 5MP 多视角</text><text class="pd-sub" x="80" y="62" text-anchor="middle">625 nm 红光 · 偏振频闪</text><line class="pd-line" x1="150" y1="48" x2="164" y2="48"/><polygon class="pd-arrow" points="163,43.5 170,48 163,52.5"/><rect class="pd-box-accent" x="170" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="240" y="42" text-anchor="middle">亚像素测量</text><text class="pd-accent-txt" x="240" y="62" text-anchor="middle">HALCON 直线/圆拟合</text><line class="pd-line" x1="310" y1="48" x2="324" y2="48"/><polygon class="pd-arrow" points="323,43.5 330,48 323,52.5"/><rect class="pd-box" x="330" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="400" y="42" text-anchor="middle">WPF (MVVM)</text><text class="pd-sub" x="400" y="62" text-anchor="middle">PartID 队列 · 11 项尺寸</text><line class="pd-line" x1="470" y1="48" x2="484" y2="48"/><polygon class="pd-arrow" points="483,43.5 490,48 483,52.5"/><rect class="pd-box" x="490" y="14" width="140" height="68" rx="9"/><text class="pd-title" x="560" y="42" text-anchor="middle">多相机同步</text><text class="pd-sub" x="560" y="62" text-anchor="middle">Modbus TCP 握手校验</text></svg></div>
+      <p class="pc-desc">面向精密金属阶梯连接件（24×18×6.5 mm）在线全尺寸检测，通过顶视、侧视与端面工位测量总长、总宽、台阶高度、孔径、两孔中心距及槽宽等 11 项几何尺寸。</p>
       <ul class="pc-highlights">
-        <li>海康 500 万黑白全局快门 + 35 mm 低畸变定焦（视野 44.5×37.2 mm、0.01816 mm/px、F/8~F/11 景深覆盖台阶高度差）；625 nm 红光环形光 + 偏振片，短曝光频闪保证动态成像清晰</li>
-        <li>单相机内参与镜头畸变校正，以工件基准面与主孔轴线建立统一测量基准；HALCON 亚像素边缘提取与直线 / 圆拟合，标准件复核尺寸</li>
-        <li>C# WPF（MVVM）+ HALCON 多视角上位机，按 PartID 管理检测队列与超时上报；Modbus TCP +「双零启动」机制防止数据覆盖，校验配方号与数据结构版本号</li>
-        <li>负责 WPF 上位机图像采集与 PLC 通讯握手、HALCON 尺寸测量算子调试及现场动态测试；产线 120 件/分钟稳定运行并满足 ±0.02 mm</li>
+        <li>选用 4 台海康 500 万黑白全局快门相机配 35 mm 低畸变定焦镜头（视野约 44×37 mm，小光圈大景深覆盖台阶高差）；625 nm 红光环光加偏振片抑金属反光，短曝光频闪保证动态清晰</li>
+        <li>分别完成各相机内参标定与镜头畸变校正，以工件基准面与主孔轴线建立统一测量基准；运用 HALCON 亚像素边缘提取与直线 / 圆拟合提取轮廓并用标准件复核</li>
+        <li>基于 C# WPF（MVVM）+ HALCON 开发多视角上位机，按 PartID 管理队列与超时上报；通过 Modbus TCP 握手标志与数据有效状态校验，实现多相机检测结果同步、防止数据覆盖，并校验配方号及数据结构版本</li>
+        <li>负责 WPF 上位机图像采集与 PLC 通讯握手开发、HALCON 尺寸测量算子调试及现场动态测试；配合团队实现产线 120 件/分钟稳定运行并满足在线尺寸检测要求</li>
       </ul>
       <div class="pc-tags">
         <span>WPF</span><span>MVVM</span><span>HALCON</span><span>Modbus TCP</span><span>亚像素</span><span>尺寸测量</span>
@@ -1443,7 +1441,7 @@
           <span class="bc-tag">机器视觉</span>
         </div>
         <h3>工业视觉打光与抗反光实战：低角度条形光、正交偏振与频闪</h3>
-        <p class="bc-desc">围绕缺陷对比度最大化原则，复盘金属/PVC 镜面反光抑制、10°~30° 低角度条形光、短曝光频闪压制拖影及采图前置质量校验。</p>
+        <p class="bc-desc">围绕缺陷对比度最大化原则，复盘金属/PVC 镜面反光抑制、低角度条形光、短曝光频闪压制拖影及采图前置质量校验。</p>
         <span class="bc-more">阅读全文 <span class="bc-arrow">→</span></span>
       </div>
     </article>
@@ -1454,7 +1452,7 @@
           <span class="bc-tag">机器视觉</span>
         </div>
         <h3>C# 上位机与 PLC 通讯稳定性设计：Modbus 字节序、防重入与断线重连</h3>
-        <p class="bc-desc">总结 Modbus 32 位四字节序坑点、流水号与「双零启动」防重入握手状态机、心跳保活自动重连及结构化通讯日志设计。</p>
+        <p class="bc-desc">总结 Modbus 32 位四字节序坑点、流水号与握手标志及数据有效状态校验、心跳保活自动重连及结构化通讯日志设计。</p>
         <span class="bc-more">阅读全文 <span class="bc-arrow">→</span></span>
       </div>
     </article>
@@ -1766,7 +1764,7 @@ const blogArticles = [
   {
     id: 11, date: "2026-12-26", tag: "机器视觉",
     title: "工业视觉打光与抗反光实战：低角度条形光、正交偏振与频闪",
-    summary: "围绕缺陷对比度最大化原则，复盘金属/PVC 镜面反光抑制、10°~30° 低角度条形光、短曝光频闪压制拖影及采图前置质量校验。",
+    summary: "围绕缺陷对比度最大化原则，复盘金属/PVC 镜面反光抑制、低角度条形光、短曝光频闪压制拖影及采图前置质量校验。",
     readTime: "7 分钟",
     content: `<h2>一、先定成像目标，再谈算法</h2>
 <p>工业现场 80% 的误报与漏检并不是算子参数不够精细，而是<b>图像本身信噪比不够</b>。打光的唯一核心目标是：<b>让待检特征（边缘、引脚、缺陷）与背景的灰度差最大化，同时把无关干扰（环境光、镜面反光、纹理起伏）压到最低。</b></p>
@@ -1774,16 +1772,16 @@ const blogArticles = [
 <h2>二、常见材质与光源组合选型</h2>
 <p>以下是多个落地工位验证过的高频打光思路：</p>
 <ul>
-  <li><b>黑色 PVC 皮纹件 / 金属拉丝件（防反光）：</b>两侧 30° 斜射条形光 + <b>正交偏振</b>（光源前装起偏片、镜头前装检偏片并旋转至 90° 消光）。在汽车内饰件贴合项目中，这一步将找线稳定性从 ±0.2 mm 提升到 ±0.02 mm。</li>
-  <li><b>PCB 焊后 IC 引脚 / 表面划痕：</b><b>10°~20° 低角度四方向条形白光 + 遮光罩</b>。平整背景反射光偏离镜头呈暗场，而凸起引脚或划痕把光散射进镜头呈亮场，对比度远高于普通环形光。</li>
+  <li><b>黑色 PVC 皮纹件 / 金属拉丝件（防反光）：</b>两侧斜射条形光 + <b>正交偏振</b>（光源前装起偏片、镜头前装检偏片并旋转至 90° 消光）。在汽车内饰件贴合项目中，这一步显著抑制皮纹反光并大幅提升边缘拟合稳定性。</li>
+  <li><b>PCB 焊后 IC 引脚 / 表面划痕：</b><b>低角度四方向条形白光 + 遮光罩</b>。平整背景反射光偏离镜头呈暗场，而凸起引脚或划痕把光散射进镜头呈亮场，对比度远高于普通环形光。</li>
   <li><b>高亮金属箔材（极片涂布在线检测）：</b>低角度高亮 LED 线形光源 + 遮光罩，避开金属正反射角；同时配合低曝光、低增益保持涂层灰度长期稳定。</li>
-  <li><b>精密金属多台阶尺寸测量：</b><b>625 nm 红光环形光 + 偏振片</b>，利用单色光降低色散、提高边缘锐度，搭配 F/8~F/11 光圈覆盖台阶景深。</li>
+  <li><b>精密金属多台阶尺寸测量：</b><b>625 nm 红光环形光 + 偏振片</b>，利用单色光降低色散、提高边缘锐度，搭配小光圈大景深覆盖台阶高差。</li>
 </ul>
 
 <h2>三、正交偏振与光损权衡</h2>
 <p>正交偏振会过滤掉金属表面镜面反射，保留漫反射成分，但副作用是<b>光通量会损失约 60%~75%</b>。落地时必须同步核对两件事：</p>
 <ol>
-  <li><b>是否需要频闪增亮：</b>过驱频闪控制器能在 100~300 μs 脉冲内把瞬时亮度提升数倍，补回偏振片带来的光损，且 LED 发热可控。</li>
+  <li><b>是否需要频闪增亮：</b>过驱频闪控制器能在短曝光微秒级脉冲内把瞬时亮度提升数倍，补回偏振片带来的光损，且 LED 发热可控。</li>
   <li><b>运动拖影边界：</b>产线速度 <code>v</code>（mm/s）、曝光时间 <code>t</code>（s）、像素当量 <code>r</code>（mm/px）满足拖影 <code>blur = (v * t) / r</code>；一般要求 <b>blur ≤ 0.5 px</b>（可用 <a href="guides/vision-tools.html#dof" target="_blank" rel="noopener">在线工具箱 → 拖影与景深</a> 快速核算）。</li>
 </ol>
 
@@ -1816,7 +1814,7 @@ endif</code></pre></div>
   {
     id: 12, date: "2026-12-26", tag: "机器视觉",
     title: "C# 上位机与 PLC 通讯稳定性设计：Modbus 字节序、防重入与断线重连",
-    summary: "总结 Modbus 32 位四字节序坑点、流水号与「双零启动」防重入握手状态机、心跳保活自动重连及结构化通讯日志设计。",
+    summary: "总结 Modbus 32 位四字节序坑点、流水号与握手标志及数据有效状态校验、心跳保活自动重连及结构化通讯日志设计。",
     readTime: "8 分钟",
     content: `<h2>一、为什么实验室跑通，现场总偶发异常？</h2>
 <p>视觉算法在离线图片上能做到 99.9%，但上了产线最容易出问题的环节往往是<b>上位机与 PLC / 机械手的通讯握手</b>：浮点数变天文数字、同一个工件触发两次重复算料、网线松动一次后上位机假死。把下面三道防线做扎实，基本能消除 90% 的现场通讯扯皮。</p>
@@ -1843,10 +1841,10 @@ public static float RegistersToFloat32(ushort reg0, ushort reg1, string order = 
     return BitConverter.ToSingle(raw, 0);
 }</code></pre></div>
 
-<h2>三、防重入握手：流水号 + 「双零启动」</h2>
-<p>只用一个触发位（<code>Trigger = 1</code>）在高频产线（如 120 件/分钟）里非常危险——一旦上位机某帧耗时偏长或 PLC 扫描周期错位，极易发生<b>旧结果被新工件误读</b>或<b>同一工件重复检测</b>。建议采用「双零启动」或「流水号确认」协议：</p>
+<h2>三、防重入握手：流水号 + 握手状态校验</h2>
+<p>只用一个触发位（<code>Trigger = 1</code>）在高频产线（如 120 件/分钟）里非常危险——一旦上位机某帧耗时偏长或 PLC 扫描周期错位，极易发生<b>旧结果被新工件误读</b>或<b>同一工件重复检测</b>。建议采用「握手标志与数据有效状态校验」及「流水号确认」协议：</p>
 <ol>
-  <li><b>双零前提：</b>仅当 <code>PLC_Trigger == 0 &amp;&amp; PC_Done == 0</code> 时，才允许发起下一轮触发。</li>
+  <li><b>空闲前提：</b>仅当 <code>PLC_Trigger == 0 &amp;&amp; PC_Done == 0</code> 时，才允许发起下一轮触发，避免新旧数据覆盖。</li>
   <li><b>带版本号与流水号写入：</b>上位机先写检测数据（坐标 / 尺寸 / OK-NG / 配方号 / <code>SeqID</code>），<b>最后一步</b>才置位 <code>PC_Done = 1</code>；PLC 确认读完且 <code>SeqID</code> 匹配后清零触发位。</li>
   <li><b>异常兜底：</b>单次检测或握手超过阈值（如 800 ms）立即记录超时日志，复位状态机并上报报警位，禁止线程永久阻塞。</li>
 </ol>
